@@ -45,3 +45,14 @@ __pycache__/
 !/site/media/collection.png
 !/site/media/collection-en.png
 !/site/media/workshop-en.png
+
+# Keep local maintenance material out of public documentation.
+/Internal/
+/Archive/
+*.bundle
+/docs/*
+!/docs/user-guide.md
+!/docs/user-guide.en.md
+!/docs/development.md
+!/docs/development.en.md
+!/docs/releases/

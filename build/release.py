@@ -20,7 +20,7 @@ assert P('creator.sha256').exists(),'先构建离线组件或提供配套校验�
 dest=r/'Huhu.huhupet'
 out=sp.check_output([str(b/'Huhu.Store.exe'),'share'],input=b'{"key":"huhu"}').decode('utf-8-sig')
 P(out).replace(dest)
-static=['Huhu-Live.exe','Huhu.Store.exe','creator.sha256','tools/importer.py','tools/eco.py','tools/shots.txt','tools/shots.en.txt','README.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md']
+static=['Huhu-Live.exe','Huhu.Store.exe','creator.sha256','tools/importer.py','tools/eco.py','tools/shots.txt','tools/shots.en.txt','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md']
 portable=r/'Huhu-Live-Portable.zip'
 with zipfile.ZipFile(dest) as pet,zipfile.ZipFile(portable.with_suffix('.zip.part'),'w',zipfile.ZIP_STORED) as zip:
     assert pet.testzip() is None
@@ -42,9 +42,14 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
         print('verified installed files',len(z.namelist()),flush=True)
 src=r/'Huhu-Live-Source.zip'
 with zipfile.ZipFile(src,'w',zipfile.ZIP_DEFLATED) as z:
-    files=[P(n) for n in ['native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/build.rs','native/Store.cs','README.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
-    for folder in ['ui','native/src','build','tests','tools','docs']:
-        files.extend(f for f in P(folder).rglob('*') if f.is_file() and f.suffix in {'.cs','.md','.rs','.js','.html','.css','.txt','.cjs','.py','.json'})
+    files=[P(n) for n in ['native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/build.rs','native/Store.cs','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
+    # Only ship the public guides and the build tools used by this checkout.
+    files.extend(P('docs')/name for name in (
+        'user-guide.md','user-guide.en.md','development.md','development.en.md'))
+    files.extend(P('build')/name for name in (
+        'Setup.cs','creator.py','helper.py','release.py','seed.py','sign_release.py','web.py'))
+    for folder in ['ui','native/src','tests','tools']:
+        files.extend(f for f in P(folder).rglob('*') if f.is_file() and f.suffix in {'.cs','.rs','.js','.html','.css','.txt','.cjs','.py','.json'})
     for f in files:
         forbidden=[str(p).lower().encode('utf8') for p in (b,b.parent,P.home())]
         assert f.is_file() and not any(x in f.read_bytes().lower() or x.replace(bytes([92]),b'/') in f.read_bytes().lower() for x in forbidden),f
