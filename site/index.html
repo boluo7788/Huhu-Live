@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="cat.svg" type="image/svg+xml">
+<title>呼呼的草地 · Huhu-Live</title>
+<meta name="description" content="点一点，把呼呼提起来，或者让它替你敲两行代码。免费开源的 Windows 桌面宠物。">
+<link rel="stylesheet" href="style.css">
+<script defer src="language.js"></script>
+<script src="pet.js" defer></script>
+<link rel="stylesheet" href="features.css">
+<script src="features.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="项目导航">
+<div class="brand"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M2 1h4v2h3v2h6V3h3V1h4v8h2v9h-3v2H3v-2H0V9h2z"/><path fill="#fffef3" d="M4 4h1v1h2v2h10V5h2V4h1v7h2v5h-3v2H5v-2H2v-5h2z"/><path d="M6 10h2v4H6zm10 0h2v4h-2zm-5 4h2v2h-2z" fill="currentColor"/><path fill="#fe9f90" d="M4 14h3v2H4zm13 0h3v2h-3z"/></svg>Huhu<span>Live</span></div>
+<div class="links"><button type="button" id="switchLang" lang="en">English</button><a href="#tools">番茄钟与皮肤</a><a href="#studio">宠物工坊</a><a href="#guide">使用说明</a><a id="repo" href="../README.md">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></a></div>
+</nav></header>
+<main>
+<section id="hero" aria-label="呼呼互动草地">
+<canvas id="land" aria-hidden="true"></canvas>
+<div class="world">
+<div class="intro">
+<div class="eyebrow"><i aria-hidden="true"></i> HUHU-LIVE &nbsp; / &nbsp; DESKTOP PET</div>
+<h1>你好，<br>我是<span>呼呼</span><svg viewBox="0 0 17 16" aria-hidden="true"><path fill="#202441" d="M2 1h5v2h3V1h5v2h2v6h-2v2h-2v2h-2v2H9v1H8v-1H6v-2H4v-2H2V9H0V3h2z"/><path fill="#fd796f" d="M2 3h5v2h3V3h5v6h-2v2h-2v1H9v2H8v-2H6v-1H4V9H2z"/><path fill="#fff4d9" d="M3 4h3v2H3z"/></svg></h1>
+<p>住在你桌面上的银白小猫。<br>陪你计时、记待办，偶尔踩到键盘。</p>
+<a id="get" class="download" href="#guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3l8-1v7H1zm10-1 8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg>把呼呼带回桌面 <span aria-hidden="true">↓</span></a>
+<small>Windows x64 &nbsp; · &nbsp; 免费体验 &nbsp; · &nbsp; 31 个动作</small>
+</div>
+<div id="field">
+<div id="talk" role="status">试试把我拎起来！</div>
+<a href="#tools" id="petTime" hidden></a>
+<div class="shadow"></div>
+<button id="cat" aria-label="摸摸呼呼，也可以按住拖动" aria-describedby="help">
+<img src="media/A.webp" alt="蓝眼睛、粉鼻头的银白猫呼呼" draggable="false" id="still">
+<video muted playsinline hidden aria-hidden="true" preload="none"></video>
+</button>
+</div>
+</div>
+</section>
+<section class="dock" aria-label="和呼呼互动">
+<div class="panel">
+<span class="pad" id="help">点一下，陪我玩</span>
+<div class="keys">
+<button data-action="rub">摸摸头</button>
+<button data-action="hang">拎起来</button>
+<button data-action="belly">翻肚皮</button>
+<button data-action="type">敲键盘</button>
+<button data-action="game">打游戏</button>
+<button data-action="random">随机</button>
+</div>
+</div>
+</section>
+<section id="tools" aria-labelledby="tooltitle">
+  <div class="showcase">
+    <div class="story">
+      <div class="kicker">01 &nbsp; / &nbsp; 随身面板</div>
+      <h2 id="tooltitle">陪你专注<span>一会儿</span></h2>
+      <p>挑一件小事，定个时间。计时开始后，点呼呼头顶的倒计时就能打开控制面板。</p>
+      <div class="choices" role="group" aria-label="选择试玩功能">
+        <button data-view="focus" aria-pressed="true"><b>番茄钟</b><span>选时长、休息和轮数</span></button>
+        <button data-view="tasks" aria-pressed="false"><b>今日待办</b><span>从一条待办开始专注</span></button>
+        <button data-view="reminders" aria-pressed="false"><b>提醒我</b><span>别忘了喝水，或者喂猫</span></button>
+        <button data-view="stats" aria-pressed="false"><b>专注统计</b><span>查看近七天，导出今日记录</span></button>
+      </div>
+    </div>
+    <div class="preview" id="deskDemo">
+      <div class="swatches" role="group" aria-label="切换面板皮肤">
+        <button data-theme="A" aria-pressed="true">经典 A</button>
+        <button data-theme="B" aria-pressed="false">极简 B</button>
+        <button data-theme="C" aria-pressed="false">游戏 C</button>
+      </div>
+      <p id="skinNote">黑白线条、条纹标题，像一台老电脑。</p>
+      <div class="screen">
+        <iframe id="desk" title="试用呼呼的随身面板" data-src="panel.html"></iframe>
+      </div>
+      <div class="hint" id="demoStatus" role="status">网页试玩数据在刷新或切换语言时清空。</div>
+    </div>
+  </div>
+  <p class="deskTip">桌面版里，右键呼呼就能打开随身菜单。在「设置」里换皮肤，还能定时提醒你喝水、起身和放松眼睛。</p>
+</section>
+<section id="studio" aria-labelledby="petsTitle">
+ <div class="kicker">02 &nbsp; / &nbsp; 桌面版实拍</div>
+ <h2 id="petsTitle">谁来陪你<span>值班？</span></h2>
+ <p>能养好几只，一次来一只。换班时，番茄钟接着走，待办也还在。</p>
+ <div class="tourButtons" role="group" aria-label="查看桌面版界面">
+  <button data-slide="family" aria-pressed="true">宠物之家</button>
+  <button data-slide="maker" aria-pressed="false">创作中心</button>
+ </div>
+ <div class="tour" id="family">
+   <a href="media/collection.png" target="_blank" rel="noopener" aria-label="在新标签页放大宠物之家截图"><img loading="lazy" width="1060" height="750" src="media/collection.png" alt="宠物之家中收藏了呼呼与午睡的呼呼，当前由呼呼陪伴"></a>
+   <div><h3>一张图，先住进来</h3>
+   <ol><li>在「宠物之家」新建角色，选一张透明背景的 PNG 或 WebP。</li><li>起个名，调调性格。睡觉和悬空的姿势可以以后再补。</li><li>选中它，点「让它陪我」，就能换班。</li></ol>
+   <p>做好了还可以导出 <code>.huhupet</code> 分享自己的宠物。带私人原片的工程包留给自己。</p></div>
+ </div>
+ <div class="tour" id="maker" hidden>
+   <a href="media/workshop.png" target="_blank" rel="noopener" aria-label="在新标签页放大动作工坊截图"><img loading="lazy" width="1060" height="750" src="media/workshop.png" alt="创作中心的动作工坊展示悬空晃动的提示词、透明预览和导入选项"></a>
+   <div><h3>给它添个小动作</h3>
+   <ol><li>在动作工坊选一个动作，或者自己写一个。导出绿幕参考帧，复制提示词。</li><li>用自己的视频工具生成绿幕 MP4，再单条或批量导入。</li><li>本地抠图后，换底色、放大或逐帧检查。满意了就让它在桌面上动起来。</li></ol>
+   <p>制作视频需另备工具。呼呼自带 31 个动作，直接用就好。</p></div>
+ </div>
+</section>
+</main>
+<footer><details id="guide"><summary>怎么让呼呼住进桌面？</summary><p>在 GitHub 的 Releases 里找到 Windows x64 便携版 ZIP，完整解压到可写的新文件夹，双击 <code>Huhu-Live.exe</code>。需要 WebView2 和 .NET Framework 4.8。当前为公开体验版，程序尚未签名。请从 <a href="https://github.com/boluo7788/Huhu-Live/releases/tag/v0.1.0">官方发布页</a> 下载，核对 SHA-256 校验值。</p><p>右键呼呼可打开宠物之家。用透明 PNG 或 WebP 创建自己的宠物，想让它动起来，需要另外制作动作视频。使用桌宠无需注册，数据保存在本机。</p></details>
+<span>程序 Apache-2.0 &nbsp;·&nbsp; <a id="terms" href="../ASSETS-LICENSE.md">呼呼素材仅供个人非商业使用</a></span></footer>
+</body>
+</html>

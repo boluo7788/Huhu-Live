@@ -1,0 +1,31 @@
+01|sit|Sit|Everyday|5|AA|Sit upright with front paws together. Take two shallow breaths, blink slowly at second two and twitch an ear at second four. Reopen the eyes. Keep feet and tail tip still and match the breathing loop.
+02|wave|Wave|Affection|5|AA|Shift weight to the left forepaw while seated. Raise the right paw beside the cheek, show a hint of paw pad, curl it inward twice and return it to its mark.
+03|tilt|Head tilt|Affection|5|AA|Look into the lens with ears forward. Tilt the head twenty degrees right, hold for a second, tip slightly left and straighten. Keep the shoulders level.
+04|blink|Slow blink|Affection|5|AA|Soften the gaze. Close both eyes slowly for half a second, open them partway, nod gently and open them fully. Keep eye color unchanged.
+05|yawn|Yawn|Everyday|5|AA|Squint and lift the chin. Open the mouth in a gradual yawn, briefly show a pink tongue, close the mouth, lick the nose and lower the head.
+06|stretch|Stretch|Everyday|10|AA|Rise, slide the forepaws forward one at a time, lower the chest and lift the hips slightly. Stretch the spine for two seconds, draw the paws back and sit down slowly.
+07|rub|Cheek rub|Affection|5|AA|Lean left and rub one cheek against the air twice. Close the eyes briefly, let the ears follow and return to center. Show no object.
+08|lean|Lean in|Affection|5|AA|With paws planted, lean forward, sniff twice at the camera with whiskers forward, blink fondly and sit upright again. Limit face enlargement to ten percent.
+09|reply|Meow|Affection|5|AA|Lift the chin. Open and close the mouth in a short silent meow, pause and repeat more softly. End with the mouth closed. Keep feline anatomy.
+10|wiggle|Wiggle|Play|5|AA|With hind paws planted, sway the head and shoulders happily from side to side twice. Tap the tail tip in rhythm and settle at center.
+11|peek|Peek|Company|5|AA|Gaze upward, extend the neck toward the upper right and turn both ears that way. Pause and look back at the camera. Keep the screen out of view.
+12|startle|Startle|Play|5|AA|Twitch the ears, widen the eyes and shrug. Both front paws hop a tiny distance and land together. Look both ways and relax.
+13|knead|Knead|Everyday|10|AA|Lean down and slowly press alternating forepaws four times. Spread toes slightly and squint with pleasure. Bring paws together and sit up. Keep the floor invisible.
+14|groom|Groom|Everyday|10|AA|Lower the head toward the chest and lick from chest to shoulder three times, briefly showing a pink tongue. Lift the head, lick the corner of the mouth and sit upright.
+15|wash|Wash face|Everyday|10|AA|Raise the left paw and lick its back twice. Brush the same paw from the base of the ear to the cheek twice. Lower it and face forward.
+16|chin|Chin rest|Everyday|10|AA|Lower the forelegs and rest the chin on crossed paws. Squint and breathe for three seconds. Push back up into the original seated pose.
+17|belly|Belly roll|Play|10|AA|Lie slowly on one side, roll over to reveal the white belly, curl and extend all four paws. Roll back the same way and sit up, tail close to the body.
+18|zoom|Zoomies|Play|10|AA|Gather energy and take quick alternating steps near center. Take two small steps left, dart back right, stop, flick the tail and sit centered. Travel under ten percent of the frame width.
+19|tail|Chase tail|Play|10|AA|Look back at the gray tail tip and chase it in one tight circle with tiny alternating steps. Stop and face forward, sitting down. Show only one tail.
+20|pounce|Pounce|Play|5|AA|Crouch, load the hind legs and pounce half a step with both forepaws together. Land softly and draw them back. Stay fully in frame.
+21|game|Play a game|Company|10|AA|Raise a tiny navy controller between both front paws. Tap orange buttons, look up intently and lean slightly. Lower it and hide it completely behind the body. Sit upright. No logos or green props.
+22|type|Type|Company|10|AA|Slide a miniature narrow navy keyboard in from the side. Alternate paws for six taps, glance down and up, then slide it completely behind the body and sit. Plain blank keys, no green.
+23|curl|Curl up|Break|5|AB|Bend both forelegs, turn slightly and tuck in the hind legs. Wrap the tail around the front, close the eyes and rest the chin on the paws. Blend smoothly into sleep without jumping.
+24|hang|Dangle|Drag|5|CC|Stay suspended with the shoulder midpoint fixed. Paddle the front paws slowly three times in alternation. Let hind feet sway and tail tip trace a small arc. Return to the starting phase for a seamless loop. No visible support.
+25|invite|Let’s play|Play|5|AA|Lower the chest, raise the hips slightly and pat forward once with both paws. Wiggle the hips happily with ears forward, rise and sit down again.
+26|shake|Shake|Everyday|5|AA|Dip the head and shake the fur once in a quick wave from head to shoulders to back. Let the fluffy cheek fur spring back. Face forward again. No droplets.
+27|loaf|Loaf|Break|10|AA|Tuck forepaws under the chest into a loaf. Keep the head upright and breathe calmly for three seconds. Extend the paws and push back up to sitting.
+28|sleep|Sleep loop|Break|5|BB|Stay curled asleep with eyes shut. Take two gentle breaths and twitch an ear occasionally. Keep the tail still. Match the breathing phase and rhythm across the loop.
+29|wake|Wake up|Break|5|BA|Open the eyes, lift the head, stretch the front legs and unwrap the tail. Push the chest up, tuck the hind legs and sit facing the camera.
+30|lift|Lift|Drag|5|AC|Rise as if gently supported beneath the chest and belly. Let the forepaws relax first, lift the back feet and let the tail drop into a steady dangling pose. Center the lift in the middle of the clip. No hands or strings.
+31|land|Land|Drag|5|CA|From suspension, touch the invisible ground with the back feet first. Brace softly with front paws, dip to absorb impact, tuck the hind legs and bring the tail to one side. Land midway and sit still. No visible support.

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宠物之家 · Huhu-Live</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="house.css">
+</head><body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="38"><rect width="40" height="40" rx="13" fill="#304a48"/><path fill="ivory" d="M8 19 9 9Q10 7 16 13Q21 11 25 13L31 9 32 21Q32 31 20 31T8 19"/><g fill="#304a48"><circle cx="15" cy="21" r="1.6"/><circle cx="25" cy="21" r="1.6"/><path d="M18 24h4l-2 2Z"/></g></svg>Huhu<span>Live</span></div>
+<button id="language" title="English / 中文">EN</button><button id="houseBtn">宠物之家</button><button id="workBtn">创作中心</button><div class="grow"></div><small id="mode">本地制作清单</small>
+<button id="timer" class="native">开始专注</button><button class="native" id="daily">随身菜单</button><button class="workOnly" id="jobs">生成顺序</button><button id="settings" class="native">桌宠设置</button>
+<button id="batch" class="accent native">批量导入</button></header>
+<div id="house" hidden></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="edit"></dialog>
+<main>
+<aside><div id="creatorTop"><button id="custom">＋ 自定义</button><button id="env">制作环境</button></div><div class="stats"><div>动作库 <button class="link native" id="refresh" title="重读本地动作库" aria-label="刷新">↻</button> <b id="count"></b></div><progress id="progress" max="31" value="0"></progress></div>
+<div class="search"><input id="search" type="search" placeholder="搜索动作或编号" aria-label="搜索"><select id="filter" aria-label="分类"><option>全部</option><option>待制作</option><option>已就绪</option></select></div>
+<nav id="nav"></nav></aside>
+<section>
+<div class="heading"><div><small id="tag"></small><h1 id="title"></h1></div><div class="grow"></div>
+<button id="prev" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button></div>
+<div class="grid">
+<article>
+<div class="hero"><div id="state"></div><canvas id="preview" width="640" height="640"></canvas><button id="toggle">查看尾帧</button><button id="color" aria-label="切换深浅背景">◐</button></div>
+<div id="tools" class="native"><button id="go" class="accent">在桌面播放</button><button id="import">导入 MP4</button><input type="file" accept="video/mp4,.mp4" id="file" hidden></div>
+<div id="inspect"><button id="stepBack" title="前一帧">◀</button><input aria-label="逐帧预览" id="seek" type="range" min="0" value="0"><button id="stepNext" title="下一帧">▶</button><button id="zoom">1×</button></div><p id="checks"></p>
+<div class="browser"><a href="../Seedance/atlas.png" target="_blank">25 格参考图 ↗</a>　<a href="../Seedance/detail.png" target="_blank">外观细节 ↗</a></div>
+</article>
+<article class="directions">
+<div id="cfgbar"><select id="quality" aria-label="当前动作输出规格"><option value="">跟随全局</option><option value="native">原画 · ≤ 1920</option><option value="hd">高清 · 640</option><option value="eco">节能副本</option><option value="custom">自定义</option></select><button id="qualityApply">保存规格</button><button id="redo">重做</button><button id="undo">回退</button></div>
+<div class="between"><b>Seedance 首尾帧</b><button id="folder" class="native link">导出绿幕帧</button></div>
+<p id="spec"></p>
+<div class="frames"><a id="first"><img><span></span></a><i>→</i><a id="last"><img><span></span></a></div>
+<div class="between"><b>动作提示词</b><button class="link" id="copy">复制全文</button></div>
+<textarea readonly id="prompt" aria-label="提示词"></textarea>
+<div class="output">导出到 <strong id="target"></strong><button class="link native" id="inbox">打开收件箱</button></div>
+</article></div>
+<div id="status" role="status"></div></section>
+</main>
+<dialog id="guide"><h2>从 01 开始</h2>
+<p>先在 Seedance 选择图生视频的首尾帧模式，分别上传当前导出的首帧和尾帧。相同姿势也需要设两次。背景保留纯绿，使用正方形、无声、无角标的 MP4。</p>
+<p><b>01 → 02</b>　验证待机循环和挥手接回坐姿。<br><b>30 → 24 → 31</b>　拎起、悬空循环、松手落地。<br><b>23 → 28 → 29</b>　蜷睡、呼吸、醒来。<br><b>其余编号</b>　独立动作可以任意顺序导入。</p>
+<p>单条导入时在程序内选中动作再选视频。批量导入时放进 inbox，命名 01.mp4 至 31.mp4。打开 Huhu-Live.exe 即可在本地导入、播放。</p>
+<button class="accent">知道了</button></dialog>
+<dialog id="options"><h2 class="between">桌宠设置 <button id="cancel-settings">取消</button></h2>
+<label>大小 <output id="pixels"></output><input id="size" type="range" min="160" max="540" step="10"></label>
+<label>保持置顶<input type="checkbox" id="pin"></label><label>自主活动<input type="checkbox" id="auto"></label>
+<label>随机动作间隔（秒）<input type="number" min="10" max="3600" id="interval"></label>
+<label>电脑空闲后睡觉（分钟，0 关闭）<input type="number" id="sleep" min="0" max="180"></label>
+<label>播放方式<select id="energy"><option value="quality">高清 · 24 帧，静置停帧</option><option value="eco">节能 · 小尺寸 12 帧，静置停帧</option><option value="smooth">流畅 · 24 帧，持续呼吸</option></select></label>
+<label>全屏时自动避让<input type="checkbox" id="fullscreen"></label>
+<label>启动时仅显示桌宠<input type="checkbox" id="startQuiet"></label>
+<p>轻点摸摸，拖动拎起，右键呼出菜单。专注期间减少自主动作。默认高清。节能模式仅在显示尺寸不超过 384 个物理像素时使用小视频。</p>
+<button type="button" id="looks">三套主题、专注与提醒设置 ↗</button><p></p>
+<div class="between"><button id="home">移回主屏</button><button id="hide">隐藏</button><button id="show">显示</button><button class="accent" id="save">保存</button></div></dialog>
+<script src="i18n.js"></script><script src="studio-labels.js"></script><script src="shots.js"></script><script src="player.js"></script><script src="house.js"></script><script src="studio.js"></script></body></html>

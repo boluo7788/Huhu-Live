@@ -1,0 +1,78 @@
+{
+  "productName": "Huhu-Live",
+  "version": "0.1.0",
+  "identifier": "io.github.boluo7788.huhu-live",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "pet",
+        "title": "Huhu-Live",
+        "width": 300,
+        "height": 300,
+        "transparent": true,
+        "decorations": false,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "studio",
+        "url": "studio.html",
+        "title": "Huhu-Live · 动作工坊",
+        "width": 1060,
+        "height": 750,
+        "minWidth": 800,
+        "minHeight": 560,
+        "center": true,
+        "visible": false,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "desk",
+        "title": "Huhu-Live · 随身面板",
+        "width": 300,
+        "height": 360,
+        "transparent": true,
+        "decorations": false,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false,
+        "dragDropEnabled": false,
+        "url": "desk.html"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "huhu",
+          "windows": [
+            "pet",
+            "studio",
+            "desk"
+          ],
+          "permissions": [
+            "core:default"
+          ]
+        }
+      ]
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}
