@@ -11,7 +11,9 @@ button,input,select{font:inherit;color:inherit;background:var(--bg);padding:7px 
 button{justify-content:center;cursor:pointer;white-space:nowrap}
 button svg,.hud svg{flex:none}
 button:disabled{opacity:.47;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px dotted currentColor;outline-offset:1px}
+button:focus-visible{outline:2px dotted currentColor;outline-offset:1px}
+:is(input,select,textarea):focus{outline:2px solid var(--ink);outline-offset:1px}
+.B :is(input,select,textarea):not([type=checkbox]):focus{outline-offset:-2px}
 button:enabled:hover,button.on,button.primary{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}
 button:active{transform:translateY(1px)}
@@ -27,10 +29,13 @@ hr{border:0;height:1px;background:repeating-linear-gradient(90deg,currentColor 0
 button.big{width:100%;margin-top:12px}
 .set,.line,.form,.task,.ticker{justify-content:space-between}
 .form{margin:10px 0;font-size:14px}
-.form input,.form select{width:95px;padding:5px 6px;text-align:center}
+.form input,.form select{flex:none;width:124px;height:36px;margin:0;padding:5px 6px;text-align:center}
+.form input[type=time]{text-align:left}
 .form input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
 input[type=text],input[type=datetime-local]{width:100%;display:block;margin-bottom:10px;user-select:text;font-weight:400}
 input[type=datetime-local]{font-size:14px}
+input[type=text],input[type=datetime-local]{height:40px;margin-inline:0}
+.set label{display:flex;gap:5px;align-items:baseline}
 .set{margin:6px 0 15px}
 .set input{font:700 36px/1.2 Consolas;text-align:center;border:0;width:92px;padding:0;appearance:textfield}
 .set input::-webkit-inner-spin-button{appearance:none}
@@ -62,7 +67,7 @@ h4{margin:6px 0 10px}
 .B .row em{display:none}
 .B .row:first-child{font-weight:700}.B hr{background:#14141433}
 .B .alert header{display:none}
-.C{--ink:#fff;--bg:#141414;--r:0px;color-scheme:dark;padding:5px 9px 8px 5px}
+.C{--ink:#fafafa;--bg:#141414;--r:0px;color-scheme:dark;padding:5px 9px 8px 5px}
 .C #panel{box-shadow:0 0 0 2px #141414,0 4px 0 2px #141414;border-radius:2px}
 .C header{height:43px;gap:8px;border-bottom:2px dashed;margin:0 8px;padding:0}
 .C header button{border:none}

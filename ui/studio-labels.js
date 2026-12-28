@@ -61,7 +61,7 @@ Locale.translate({
   "保持置顶": "Always on top",
   "自主活动": "Autoplay",
   "随机动作间隔（秒）": "Interval in seconds",
-  "电脑空闲后睡觉（分钟，0 关闭）": "Sleep after idle minutes (0 off)",
+  "空闲后睡觉（分钟，0 关闭）": "Sleep after idle minutes (0 off)",
   "播放方式": "Playback",
   "高清 · 24 帧，静置停帧": "HD · 24 fps, still at rest",
   "节能 · 小尺寸 12 帧，静置停帧": "Eco · 12 fps, still at rest",

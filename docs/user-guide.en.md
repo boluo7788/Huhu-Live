@@ -2,7 +2,7 @@
 
 [简体中文](user-guide.md) · **English** · [Home](../README.en.md)
 
-Huhu-Live runs locally on Windows x64 with WebView2 and .NET Framework 4.8. The public v0.1.0 preview is a portable ZIP. Extract it fully to a writable folder and run Huhu-Live.exe. Keep Huhu.Store.exe, pets, tools and creator.sha256 beside it.
+Huhu-Live runs locally on Windows x64 with WebView2 and .NET Framework 4.8. The public v0.1.1 preview is a portable ZIP. Extract it fully to a writable folder and run Huhu-Live.exe. Keep Huhu.Store.exe, pets, tools and creator.sha256 beside it.
 
 ## First run
 

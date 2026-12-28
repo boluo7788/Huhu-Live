@@ -171,7 +171,7 @@ async fn ready(app: AppHandle) {
     if !s["startQuiet"].as_bool().unwrap_or(false) {
         studio(&app);
     }
-    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.0 ready");
+    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.1 ready");
 }
 fn home(app: &AppHandle) {
     let w = pet(app);
@@ -429,7 +429,7 @@ fn main() {
         return;
     }
     let _guard = lock;
-    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.0 started");
+    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.1 started");
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             desktop::agenda,

@@ -11,7 +11,7 @@
 <p align="center">A little cat for your Windows desktop. You focus. Huhu occasionally steps on the keyboard.</p>
 
 <p align="center">
-  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/Huhu-Live-0.1.0-Windows-x64.zip"><strong>Download for Windows x64</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>Download for Windows x64</strong></a> &nbsp;·&nbsp;
   <a href="https://boluo7788.github.io/Huhu-Live/?lang=en"><strong>Play with Huhu</strong></a> &nbsp;·&nbsp;
   <a href="docs/user-guide.en.md">User guide</a> &nbsp;·&nbsp;
   <a href="docs/development.en.md">Build from source</a>
@@ -21,11 +21,11 @@ Meet Huhu, my favorite cat. Pick Huhu up and watch those front paws keep paddlin
 
 ## Bring Huhu home
 
-1. [Download the Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/Huhu-Live-0.1.0-Windows-x64.zip) and extract it to a new folder you can write to.
+1. [Download the Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip) and extract it to a new folder you can write to.
 2. Double-click **`Huhu-Live.exe`**. All 31 animations are included. No account required.
 3. Right-click Huhu for the quick menu. Open **Pet Home** to switch languages or choose another pet.
 
-The [v0.1.0 preview](https://github.com/boluo7788/Huhu-Live/blob/main/docs/releases/v0.1.0.en.md) requires Windows x64, WebView2 and .NET Framework 4.8. It’s unsigned. Check the [SHA-256 digest](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/SHA256SUMS.txt) before running it. To upgrade, quit from the tray and back up the entire app folder first.
+The [v0.1.1 preview](https://github.com/boluo7788/Huhu-Live/blob/main/docs/releases/v0.1.1.en.md) requires Windows x64, WebView2 and .NET Framework 4.8. It’s unsigned. Check the [SHA-256 digest](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/SHA256SUMS.txt) before running it. To upgrade, quit from the tray and back up the entire app folder first.
 
 ## A focus buddy with three looks
 

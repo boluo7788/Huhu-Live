@@ -32,16 +32,49 @@
 #cfgbar{padding-bottom:15px;gap:5px}#cfgbar select{max-width:114px}
 #seek{flex:1;min-width:55px;width:30px}
 #inspect{margin-top:12px}
-#edit{width:min(520px,90vw);padding:20px 24px;max-height:90vh;overflow:auto}
-#edit h2{font-size:19px;margin:6px 0;overflow-wrap:anywhere}
-.fields{display:grid;gap:12px;padding:16px 0;max-height:58vh;overflow:auto}
-#edit label{margin:0;justify-content:space-between}
-#edit input,#edit select,#edit textarea{font:inherit;background:var(--paper);color:var(--text);border:1px solid var(--line);padding:9px;min-width:0}
-#edit textarea{width:72%;min-height:90px;resize:vertical}
-#edit #character{width:100%}
-#edit input:not([type=number]){width:70%}
-#edit .fields small{line-height:1.7}#modalError{color:#b53925;margin:0 0 10px;overflow-wrap:anywhere}
+/* Keep the title and action visible. Only long form contents scroll. */
+#edit{
+  width:480px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);
+  padding:20px 24px;overflow:hidden;
+  --label-width:7em;
+}
+#edit:lang(en){--label-width:9.5em}
+#edit[open]{display:flex;flex-direction:column}
+#edit>.between,#edit #confirm{flex:none}
+#edit h2{font-size:19px;margin:0;overflow-wrap:anywhere}
+#dismiss{width:40px;height:40px;flex:none;padding:0;font-size:18px}
+#confirm{align-self:flex-start;min-width:80px;min-height:40px}
+#edit .fields{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  min-height:0;overflow:auto;overscroll-behavior:contain;
+  margin:16px -14px 16px -6px;padding-inline:6px 14px;
+  scroll-padding-block:12px;overflow-wrap:anywhere;
+}
+#edit .fields::-webkit-scrollbar{width:10px}
+#edit .fields::-webkit-scrollbar-thumb{background:var(--line);border:2px solid var(--paper);border-radius:8px}
+#edit label{
+  display:grid;grid-template-columns:var(--label-width) minmax(0,1fr);
+  align-items:center;gap:16px;margin:0;line-height:20px;
+}
+#edit label:has(textarea){align-items:start;line-height:40px}
+#edit label:has([data-weight]){grid-template-columns:minmax(0,1fr) 84px}
+#edit :is(input,select,textarea){
+  display:block;width:100%;min-width:0;height:40px;margin:0;
+  padding:9px 10px;line-height:20px;border:1px solid var(--line);
+}
+#edit textarea{height:clamp(100px,16vh,128px);min-height:80px;resize:vertical}
+#edit #character{height:clamp(140px,24vh,240px)}
+#edit .fields small{line-height:1.7}
+#edit .fields p{margin:0;line-height:1.6}
+#modalError{color:#b53925;margin:0 0 12px;overflow-wrap:anywhere;max-height:15vh;overflow:auto}
+#modalError:empty{display:none}
+.app[data-skin=C] #modalError{color:#ffab9e}
+@media(max-width:480px){
+  #edit{padding:16px}
+  #edit label:not(:has([data-weight])){grid-template-columns:minmax(0,1fr);gap:6px;line-height:20px}
+}
 #gallery{display:flex;gap:9px;flex-wrap:wrap}#gallery>div{text-align:center;font:12px Consolas}
+#gallery:empty{display:none}
 #gallery img{display:block;width:74px;height:74px;object-fit:contain}#gallery button{padding:3px}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);max-width:85%;padding:12px 19px;background:var(--ink);color:var(--inverse);z-index:99;box-shadow:0 3px 18px #0003;overflow-wrap:anywhere}
 .app .hero[data-bg="1"]{background:#1b1d23}

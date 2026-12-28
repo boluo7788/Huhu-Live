@@ -11,7 +11,7 @@
 <p align="center">住在 Windows 桌面上的小猫。你负责专注，它负责偶尔踩到键盘。</p>
 
 <p align="center">
-  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/Huhu-Live-0.1.0-Windows-x64.zip"><strong>下载 Windows x64 便携版</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>下载 Windows x64 便携版</strong></a> &nbsp;·&nbsp;
   <a href="https://boluo7788.github.io/Huhu-Live/?lang=zh"><strong>在线摸摸呼呼</strong></a> &nbsp;·&nbsp;
   <a href="docs/user-guide.md">使用指南</a> &nbsp;·&nbsp;
   <a href="docs/development.md">开发指南</a>
@@ -21,11 +21,11 @@
 
 ## 把呼呼带回家
 
-1. [下载 Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/Huhu-Live-0.1.0-Windows-x64.zip)，完整解压到一个新的可写文件夹。
+1. [下载 Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip)，完整解压到一个新的可写文件夹。
 2. 双击 **`Huhu-Live.exe`**。31 个动作都在里面，不用注册。
 3. 右键呼呼打开随身菜单。进入「宠物之家」，可以切换语言，也可以换只宠物来陪你。
 
-[v0.1.0 体验版](https://github.com/boluo7788/Huhu-Live/releases/tag/v0.1.0) 需要 Windows x64、WebView2 和 .NET Framework 4.8。程序尚未签名，运行前请核对 [SHA-256 校验值](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.0/SHA256SUMS.txt)。升级前从托盘退出并备份整个程序目录。
+[v0.1.1 体验版](https://github.com/boluo7788/Huhu-Live/releases/tag/v0.1.1) 需要 Windows x64、WebView2 和 .NET Framework 4.8。程序尚未签名，运行前请核对 [SHA-256 校验值](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/SHA256SUMS.txt)。升级前从托盘退出并备份整个程序目录。
 
 ## 陪你专注，顺便攒颗爱心
 
