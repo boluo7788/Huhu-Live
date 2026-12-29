@@ -31,7 +31,10 @@ python -m pip install Pillow
 python build/macos.py prepare
 node tools/test_playback.cjs
 node tools/test_planner.cjs
-cargo build --manifest-path native/Cargo.toml --locked --release --target aarch64-apple-darwin --target x86_64-apple-darwin
+# Serialize targets because Tauri generates a shared capabilities file.
+for target in aarch64-apple-darwin x86_64-apple-darwin; do
+  cargo build --manifest-path native/Cargo.toml --locked --release --target "$target"
+done
 export HUHU_TEST_PET="$RUNNER_TEMP/mac-staging/Resources/pets/huhu"
 cargo test --manifest-path native/Cargo.toml --locked --release --target "$(rustc -vV | awk '/host:/ {print $2}')"
 python build/macos.py package

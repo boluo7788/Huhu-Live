@@ -61,7 +61,13 @@ jobs:
           node tools/test_planner.cjs
       - name: Build both architectures
         working-directory: native
-        run: cargo build --locked --release --target aarch64-apple-darwin --target x86_64-apple-darwin
+        # Both Tauri build scripts generate native/gen/schemas/capabilities.json.
+        # Serialize targets so one process never reads a partially written schema.
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo clean --release --target "$target" -p huhu-live
+            cargo build --locked --release --target "$target"
+          done
       - name: Cache compiled dependencies even if the application build failed
         if: steps.cache.outcome == 'success' && always() && steps.cache.outputs.cache-hit != 'true' && !cancelled()
         continue-on-error: true
@@ -127,4 +133,6 @@ jobs:
           source "$RUNNER_TEMP/check/bin/activate"
           python3 -m pip install Pillow
           python3 -c "from PIL import Image; Image.open('site/media/A.webp').convert('RGBA').resize((512,512)).save('native/icons/icon.png')"
-          cargo check --locked --manifest-path native/Cargo.toml --tests --bins --target aarch64-apple-darwin --target x86_64-apple-darwin
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo check --locked --manifest-path native/Cargo.toml --tests --bins --target "$target"
+          done
