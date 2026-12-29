@@ -23,11 +23,8 @@ concurrency:
 jobs:
   build:
     if: ${{ !contains(github.event.head_commit.message, '[check only]') }}
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: ${{ inputs.runner && fromJSON(format('["{0}"]', inputs.runner)) || fromJSON('["macos-15-intel","macos-15"]') }}
-    runs-on: ${{ matrix.runner }}
+    # Either host builds both slices. Keep one canonical disk image per run.
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 55
     env:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
@@ -91,7 +88,7 @@ jobs:
         run: python -u build/macos.py package
       - uses: actions/upload-artifact@v4
         with:
-          name: Huhu-Live-macOS-Universal-${{ runner.arch }}
+          name: Huhu-Live-macOS-Universal
           path: |
             release/*.dmg
             release/*.sha256
