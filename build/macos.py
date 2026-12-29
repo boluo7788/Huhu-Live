@@ -115,7 +115,10 @@ def package():
     binary.parent.mkdir(parents=True)
     run('lipo', '-create', *(P('native/target') / arch / 'release/huhu-live' for arch in ARCHES),
         '-output', binary)
-    run('lipo', '-verify_arch', 'arm64', 'x86_64', binary)
+    architectures = sp.check_output(['lipo', '-archs', binary], text=True).split()
+    if set(architectures) != {'x86_64', 'arm64'}:
+        raise ValueError(f'Unexpected architectures: {architectures}')
+    print('Universal app verified', architectures, flush=True)
     info = dict(CFBundleName='Huhu-Live', CFBundleExecutable='huhu-live',
                 CFBundleIdentifier=IDENTIFIER, CFBundleIconFile='icon.icns',
                 CFBundlePackageType='APPL', CFBundleShortVersionString=VERSION,
