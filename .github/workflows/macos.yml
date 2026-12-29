@@ -18,7 +18,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: huhu-mac-release-${{ github.ref }}
+  group: huhu-universal-package-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: ${{ inputs.runner && fromJSON(format('["{0}"]', inputs.runner)) || fromJSON('["macos-26-intel","macos-26"]') }}
+        runner: ${{ inputs.runner && fromJSON(format('["{0}"]', inputs.runner)) || fromJSON('["macos-15-intel","macos-15"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     env:
@@ -54,12 +54,10 @@ jobs:
           path: |
             ~/.cargo/registry
             native/target
-      - name: Fetch reviewed public pet
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Set up the tray icon independently of the pet archive
         run: |
-          gh release download v0.1.1 -R boluo7788/Huhu-Live -p 'Huhu-Live-0.1.1-Windows-x64.zip' -D "$RUNNER_TEMP"
-          python build/macos.py prepare
+          mkdir -p native/icons
+          python -c "from PIL import Image; Image.open('site/media/A.webp').convert('RGBA').resize((512,512),Image.Resampling.LANCZOS).save('native/icons/icon.png')"
       - name: Check playback and organizer
         run: |
           node tools/test_playback.cjs
@@ -76,12 +74,21 @@ jobs:
           path: |
             ~/.cargo/registry
             native/target
+      - name: Fetch the pinned public release
+        timeout-minutes: 12
+        run: |
+          archive=Huhu-Live-0.1.1-Windows-x64.zip
+          curl -fLsS --retry 2 --connect-timeout 20 --max-time 210 --proto '=https' --proto-redir '=https' \
+            "https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/$archive" -o "$RUNNER_TEMP/$archive"
+      - name: Verify checksum, 31 transparent animations and app icon
+        timeout-minutes: 4
+        run: python -u build/macos.py prepare
       - name: Unit tests
         run: |
           export HUHU_TEST_PET="$RUNNER_TEMP/mac-staging/Resources/pets/huhu"
           cargo test --manifest-path native/Cargo.toml --locked --release --target "$(rustc -vV | awk '/host:/ {print $2}')"
       - name: Sign, package and test the disk image
-        run: python build/macos.py package
+        run: python -u build/macos.py package
       - uses: actions/upload-artifact@v4
         with:
           name: Huhu-Live-macOS-Universal-${{ runner.arch }}
