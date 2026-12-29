@@ -64,13 +64,41 @@ pub fn cursor(w: &tauri::WebviewWindow) -> Option<([i32; 2], [i32; 4], bool, f64
     if !w.is_visible().ok()? {
         return None;
     }
-    let p = w.cursor_position().ok()?;
+    let scale = w.scale_factor().ok()?;
+    let p = point(w)?.to_physical::<f64>(scale);
     let r = w.outer_position().ok()?;
     let s = w.outer_size().ok()?;
     Some((
         [p.x.round() as i32, p.y.round() as i32],
         [r.x, r.y, r.x + s.width as i32, r.y + s.height as i32],
         unsafe { CGEventSourceButtonState(1, 0) },
-        w.scale_factor().ok()?,
+        scale,
     ))
+}
+
+// Tao reports global pointer coordinates at the primary display scale, but
+// window bounds at the window's own scale. Normalize before hit testing.
+pub fn point(w: &tauri::WebviewWindow) -> Option<tauri::LogicalPosition<f64>> {
+    let primary = w.primary_monitor().ok()??;
+    Some(w.cursor_position().ok()?.to_logical(primary.scale_factor()))
+}
+
+// Query presentation mode only. No screen capture or accessibility access.
+pub fn fullscreen(w: &tauri::WebviewWindow) -> bool {
+    use objc2::MainThreadMarker;
+    use objc2_app_kit::{NSApplication, NSApplicationPresentationOptions};
+    let (send, recv) = std::sync::mpsc::sync_channel(1);
+    if w.run_on_main_thread(move || {
+        let Some(main) = MainThreadMarker::new() else {
+            return;
+        };
+        let options = NSApplication::sharedApplication(main).currentSystemPresentationOptions();
+        let _ = send.send(options.contains(NSApplicationPresentationOptions::FullScreen));
+    })
+    .is_err()
+    {
+        return false;
+    }
+    recv.recv_timeout(Duration::from_millis(200))
+        .unwrap_or(false)
 }

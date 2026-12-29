@@ -423,6 +423,26 @@ pub(super) fn run(op: &str, data: Value) -> Result<String> {
 mod tests {
     use super::*;
     #[test]
+    fn public_pet_package() -> Result<()> {
+        let Some(dir) = std::env::var_os("HUHU_TEST_PET") else {
+            return Ok(());
+        };
+        let out = tempfile::tempdir()?;
+        let package = export(Path::new(&dir), false, out.path())?;
+        let restored = tempfile::tempdir()?;
+        unpack(&package, restored.path())?;
+        let library = restored.path().join("library");
+        assert_eq!(
+            fs::read_dir(&library)?
+                .flatten()
+                .filter(|e| e.path().extension().is_some_and(|s| s == "json"))
+                .count(),
+            31
+        );
+        assert_eq!(read(&library.join("hang.json"))?["size"], 960);
+        Ok(())
+    }
+    #[test]
     fn reject_invalid_paths() {
         for p in [
             "../manifest.json",

@@ -20,7 +20,8 @@
         "skipTaskbar": true,
         "visible": false,
         "focus": false,
-        "dragDropEnabled": false
+        "dragDropEnabled": false,
+        "acceptFirstMouse": true
       },
       {
         "label": "studio",
@@ -48,7 +49,8 @@
         "visible": false,
         "focus": false,
         "dragDropEnabled": false,
-        "url": "desk.html"
+        "url": "desk.html",
+        "acceptFirstMouse": true
       }
     ],
     "security": {

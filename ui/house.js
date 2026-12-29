@@ -1,8 +1,8 @@
+'use strict'
 function localId(){
  if(crypto.randomUUID)return crypto.randomUUID()
  return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 }
-'use strict'
 let selected='',noticeTimer,avatars=[],houseEpoch=0,previewZoom=1,editing=false
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const button=(action,title,cls='')=>'<button type="button" class="'+cls+'" data-do="'+action+'">'+title+'</button>'

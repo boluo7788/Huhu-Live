@@ -194,10 +194,9 @@ pub fn run(a: AppHandle) {
                 visibility(&a, true);
                 studio(&a)
             }
-            #[cfg(windows)]
+            #[cfg(target_os = "macos")]
+            use mac::fullscreen;
             let hidden = ZEN.load(Relaxed) && !dragging && fullscreen(&w);
-            // Native macOS full-screen Spaces exclude regular desktop windows.
-            #[cfg(windows)]
             if HIDDEN.swap(hidden, Relaxed) != hidden && !MANUAL.load(Relaxed) {
                 visibility(&a, !hidden)
             }

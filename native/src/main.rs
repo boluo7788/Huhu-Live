@@ -393,6 +393,11 @@ fn passthrough(app: AppHandle, ignore: bool) {
 #[tauri::command]
 fn drag(app: AppHandle, dx: f64, dy: f64) {
     let w = pet(&app);
+    #[cfg(target_os = "macos")]
+    if let Some(p) = mac::point(&w) {
+        let _ = w.set_position(tauri::LogicalPosition::new(p.x - dx, p.y - dy));
+    }
+    #[cfg(windows)]
     if let Ok(p) = app.cursor_position() {
         let k = w.scale_factor().unwrap_or(1.);
         w.set_position(PhysicalPosition::new(

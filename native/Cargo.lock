@@ -1237,6 +1237,8 @@ version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "image",
+ "objc2",
+ "objc2-app-kit",
  "serde_json",
  "tauri",
  "tauri-build",
