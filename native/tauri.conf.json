@@ -1,6 +1,6 @@
 {
   "productName": "Huhu-Live",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "identifier": "io.github.boluo7788.huhu-live",
   "build": {
     "frontendDist": "../ui"
@@ -67,7 +67,8 @@
         }
       ]
     },
-    "withGlobalTauri": true
+    "withGlobalTauri": true,
+    "macOSPrivateApi": true
   },
   "bundle": {
     "active": false,
