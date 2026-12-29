@@ -45,13 +45,14 @@ function list(){
  if(!visible.length)$('nav').textContent=L('没有匹配的动作',"No matching actions")
  $('prev').disabled=$('next').disabled=visible.length<2
 }
-function show(which){
+function show(which,start=0){
  shown=which
  const s=active,meta=lib[s.id]
  if(which==='video'&&meta){
   $('state').textContent=meta.frames+L(' 帧'," frames")
- $('seek').value=0
-  stage.play(meta,false,()=>{if(shown==='video')show('first')},err=>{show('first');tell(L('预览失败 ',"Preview failed ")+err)}).then(()=>{
+ $('seek').value=start
+  stage.onFrame=i=>{if(shown==='video')$('seek').value=i}
+  stage.play(meta,false,()=>{if(shown==='video')show('first')},err=>{show('first');tell(L('预览失败 ',"Preview failed ")+err)},start).then(()=>{
   if(stage.video&&shown==='video'){
    const v=stage.video
    $('state').textContent=v.videoWidth+' px · '+meta.fps+' FPS'

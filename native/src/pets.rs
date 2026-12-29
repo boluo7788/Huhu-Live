@@ -1,5 +1,9 @@
 use super::*;
+#[cfg(target_os = "macos")]
+mod store;
+#[cfg(windows)]
 use std::io::Write;
+#[cfg(windows)]
 use std::process::Stdio;
 
 fn valid(key: &str) -> bool {
@@ -76,7 +80,24 @@ pub async fn picture(key: String, name: String) -> R<tauri::ipc::Response> {
         .map(tauri::ipc::Response::new)
         .map_err(|e| e.to_string())
 }
+#[cfg(target_os = "macos")]
 pub fn creator() -> Command {
+    let mut cmd = Command::new(root().join("components/creator/bin/python3"));
+    cmd.env(
+        "PATH",
+        "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    )
+    .env("PYTHONDONTWRITEBYTECODE", "1");
+    cmd
+}
+#[cfg(windows)]
+pub fn creator() -> Command {
+    let mut result = windows_creator();
+    result.creation_flags(0x08000000);
+    result
+}
+#[cfg(windows)]
+fn windows_creator() -> Command {
     let folder = root().join("components/creator");
     let local = folder.join("python.exe");
     if local.is_file() {
@@ -98,8 +119,8 @@ pub fn creator() -> Command {
 pub async fn environment() -> R<Value> {
     tauri::async_runtime::spawn_blocking(||{
  let offline=root().join("components/creator/python.exe").is_file();
- let ready=creator().args(["-X","utf8","-c","import cv2,numpy,PIL,subprocess,os;subprocess.check_call([os.getenv('HUHU_FFMPEG','ffmpeg'),'-version'],stdout=subprocess.DEVNULL)"]).creation_flags(0x08000000).output().map(|o|o.status.success()).unwrap_or(false);
- Ok(json!({"ready":ready,"offline":offline}))
+ let ready=creator().args(["-X","utf8","-c","import cv2,numpy,PIL,subprocess,os;subprocess.check_call([os.getenv('HUHU_FFMPEG','ffmpeg'),'-version'],stdout=subprocess.DEVNULL)"]).output().map(|o|o.status.success()).unwrap_or(false);
+ Ok(json!({"ready":ready,"offline":offline, "mac":cfg!(target_os="macos")}))
  }).await.map_err(|e|e.to_string())?
 }
 #[tauri::command]
@@ -117,42 +138,49 @@ pub async fn manage(
     }
     let task = op.clone();
     let result = tauri::async_runtime::spawn_blocking(move || -> R<String> {
-        let mut p = Command::new(root().join("Huhu.Store.exe"))
-            .current_dir(root())
-            .arg(&task)
-            .env("HUHU_LANG", crate::lang())
-            .creation_flags(0x08000000)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .map_err(|e| {
-                format!(
-                    "{} {e}",
-                    crate::tr("组件启动失败", "Cannot start component.")
-                )
-            })?;
-        if let Some(mut w) = p.stdin.take() {
-            w.write_all(data.to_string().as_bytes())
-                .map_err(|e| e.to_string())?;
+        #[cfg(target_os = "macos")]
+        {
+            store::run(&task, data).map_err(|e| e.to_string())
         }
-        let o = p.wait_with_output().map_err(|e| e.to_string())?;
-        let txt = String::from_utf8_lossy(&o.stdout)
-            .trim()
-            .trim_start_matches('\u{feff}')
-            .to_string();
-        if o.status.success() {
-            Ok(txt)
-        } else {
-            Err(if txt.is_empty() {
-                crate::tr(
-                    "操作失败，请检查文件格式或写入权限",
-                    "Check file format and write permissions",
-                )
-                .into()
+        #[cfg(windows)]
+        {
+            let mut p = Command::new(root().join("Huhu.Store.exe"))
+                .current_dir(root())
+                .arg(&task)
+                .env("HUHU_LANG", crate::lang())
+                .creation_flags(0x08000000)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .map_err(|e| {
+                    format!(
+                        "{} {e}",
+                        crate::tr("组件启动失败", "Cannot start component.")
+                    )
+                })?;
+            if let Some(mut w) = p.stdin.take() {
+                w.write_all(data.to_string().as_bytes())
+                    .map_err(|e| e.to_string())?;
+            }
+            let o = p.wait_with_output().map_err(|e| e.to_string())?;
+            let txt = String::from_utf8_lossy(&o.stdout)
+                .trim()
+                .trim_start_matches('\u{feff}')
+                .to_string();
+            if o.status.success() {
+                Ok(txt)
             } else {
-                txt
-            })
+                Err(if txt.is_empty() {
+                    crate::tr(
+                        "操作失败，请检查文件格式或写入权限",
+                        "Check file format and write permissions",
+                    )
+                    .into()
+                } else {
+                    txt
+                })
+            }
         }
     })
     .await;

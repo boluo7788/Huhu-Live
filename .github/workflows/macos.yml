@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 55
     env:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
@@ -33,18 +33,28 @@ jobs:
           path: |
             ~/.cargo/registry
             native/target
-      - name: Resolve Mac dependencies
-        run: cargo fetch --manifest-path native/Cargo.toml --target aarch64-apple-darwin
-      - uses: actions/upload-artifact@v4
-        with:
-          name: resolved-lock
-          path: native/Cargo.lock
       - name: Fetch reviewed public pet
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download v0.1.1 -R boluo7788/Huhu-Live -p 'Huhu-Live-0.1.1-Windows-x64.zip' -D "$RUNNER_TEMP"
           python build/macos.py prepare
-      - name: Prepare both Rust targets
+      - name: Check playback and organizer
+        run: |
+          node tools/test_playback.cjs
+          node tools/test_planner.cjs
+      - name: Build both architectures
         working-directory: native
-        run: cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin -p tauri
+        run: cargo build --locked --release --target aarch64-apple-darwin --target x86_64-apple-darwin
+      - name: Unit tests
+        run: cargo test --manifest-path native/Cargo.toml --locked --release --target aarch64-apple-darwin
+      - name: Sign, package and test the disk image
+        run: python build/macos.py package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Huhu-Live-macOS-Universal
+          path: |
+            release/*.dmg
+            release/*.sha256
+          if-no-files-found: error
+          compression-level: 0

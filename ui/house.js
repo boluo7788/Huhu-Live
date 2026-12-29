@@ -1,3 +1,7 @@
+function localId(){
+ if(crypto.randomUUID)return crypto.randomUUID()
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+}
 'use strict'
 let selected='',noticeTimer,avatars=[],houseEpoch=0,previewZoom=1,editing=false
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -130,7 +134,7 @@ function photoEditor(){
   const files=[...$('pics').files],kind=$('kind').value
   if(!files.length)throw Error(L('请先选择图片',"Select images first."))
   if(kind!=='ref'&&files.length!==1)throw Error(L('每个姿态只选择一张',"Select one image per pose."))
-  for(const file of files)await managePet('photo',{key:p.key,name:kind==='ref'?'ref-'+crypto.randomUUID():kind,image:await webp(file,['A','B','C'].includes(kind))},false)
+  for(const file of files)await managePet('photo',{key:p.key,name:kind==='ref'?'ref-'+localId():kind,image:await webp(file,['A','B','C'].includes(kind))},false)
   await syncActor();await drawHome()
  },L('保存图片',"Save images"))
  $('edit').onclose=()=>urls.forEach(url=>URL.revokeObjectURL(url))
@@ -148,7 +152,7 @@ function photoEditor(){
 function newAction(){
  const p=member
  modal(L('自定义动作',"Custom action"),input('actName',L('名称',"Name"))+L('<label>时长（秒）<input id="seconds" type="number" min="1" max="30" value="5"></label><label>触发<select id="trigger"><option value="auto">随机与手动</option><option value="touch">点击宠物</option><option value="manual">仅手动</option></select></label><label>动作描述<textarea id="story" maxlength="1200"></textarea></label>',"<label>Seconds<input id=\"seconds\" type=\"number\" min=\"1\" max=\"30\" value=\"5\"></label><label>Trigger<select id=\"trigger\"><option value=\"auto\">Random and manual</option><option value=\"touch\">Click pet</option><option value=\"manual\">Manual only</option></select></label><label>Action description<textarea id=\"story\" maxlength=\"1200\"></textarea></label>"),async()=>{
-  const m=structuredClone(p.profile),id='x_'+crypto.randomUUID().slice(0,8)
+  const m=structuredClone(p.profile),id='x_'+localId().slice(0,8)
   const a={id,title:$('actName').value.trim(),trigger:$('trigger').value,seconds:Number($('seconds').value),route:'AA',story:$('story').value.trim()}
   if(!a.title||!a.story||!$('seconds').checkValidity())throw Error(L('请填写完整名称、时长和动作描述',"Enter a name, duration and description."))
   if(a.trigger==='touch')for(const c of m.custom)if(c.trigger==='touch')c.trigger='manual'
@@ -172,6 +176,12 @@ function qualityDialog(){
 }
 async function needCreator(show=false){
  const info=await invoke('environment')
+ if(info.mac){
+  if(show||!info.ready)modal(L('制作环境','Creation tools'),info.ready?
+   L('本机 Python、OpenCV 和 FFmpeg 已就绪。','Python, OpenCV and FFmpeg are ready.'):
+   L('日常使用无需安装组件。导入视频需要安装 Mac 创作环境，请参阅项目里的《macOS 使用指南》。','Only video imports require extra tools. See the macOS guide in the repository to set up Python and FFmpeg.'),null)
+  return info.ready
+ }
  if(show||!info.ready)modal(L('制作环境',"Tools"),'<p>'+(info.ready?(info.offline?L('已启用离线创作组件',"Offline tools enabled"):L('本机已有可用的 Python、OpenCV 和 FFmpeg',"Python, OpenCV and FFmpeg are available")):L('暂未检测到可用的制作环境',"Creation tools not detected"))+L('</p><p>日常陪伴、切换和分享宠物无需安装。转码时可选择同版本的 Huhu-Creator-Tools.zip。</p>',"</p><p>No extra tools are needed to use, switch or share pets. For encoding, select the matching Huhu-Creator-Tools.zip if available.</p>"),info.offline?null:async()=>{await managePet('install',{},false)},L('选择离线组件',"Choose offline tools"))
  return info.ready
 }
@@ -191,7 +201,7 @@ async function exportFrames(){
 async function seekBy(offset){
  const m=lib[active.id];if(!m)return
  const i=Math.min(m.frames-1,Math.max(0,Number($('seek').value)+offset))
- if(!stage.video){shown='video';await stage.play(m,false,()=>show('first'),tell)}
+ if(!stage.video&&!macDesktop){shown='video';await stage.play(m,false,()=>show('first'),tell)}
  if(stage.video){stage.video.pause();stage.video.currentTime=(i+.3)/m.fps}
  else{
   stage.stop()
@@ -236,7 +246,7 @@ async function startHome(){
  }
  const hero=document.querySelector('.hero')
  hero.onpointermove=e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--center',((e.clientX-r.x)/r.width*100)+'% '+((e.clientY-r.y)/r.height*100)+'%')}
- $('toggle').onclick=()=>{if(shown==='paused'&&stage.video){shown='video';stage.video.play();$('toggle').textContent=L('查看首帧',"First frame")}else show(lib[active.id]?(shown==='video'?'first':'video'):(shown==='first'?'last':'first'))}
+ $('toggle').onclick=()=>{if(shown==='paused'&&macDesktop){show('video',Number($('seek').value))}else if(shown==='paused'&&stage.video){shown='video';stage.video.play();$('toggle').textContent=L('查看首帧',"First frame")}else show(lib[active.id]?(shown==='video'?'first':'video'):(shown==='first'?'last':'first'))}
  await listen('navigate',v=>guard(v==='studio'?workshop:goHome))
  await goHome()
 }

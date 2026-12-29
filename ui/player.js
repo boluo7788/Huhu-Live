@@ -1,4 +1,5 @@
 'use strict'
+const macDesktop=/Mac/.test(window.navigator?.platform||'')
 const native=!!window.__TAURI__
 const invoke=(cmd,data,opts)=>native?window.__TAURI__.core.invoke(cmd,data,opts):Promise.resolve(null)
 const listen=(event,cb)=>native&&window.__TAURI__.event.listen(event,e=>cb(e.payload))
@@ -68,25 +69,32 @@ class Screen{
   }
  }
  async still(key){this.stop();const token=this.serial;await init;if(token===this.serial)this.paint(stills[key])}
- async play(meta,loop,end,fail){
+ async play(meta,loop,end,fail,start=0){
   this.stop(true)
   const token=this.serial,alive=()=>this.serial===token
   const bad=err=>{if(alive()){this.stop();fail?.(err)}}
   const sprites=async()=>{
-   let i=0;const size=meta.size
+   let i=start,deadline=0
+   const size=meta.size,period=1000/meta.fps
    const frame=async()=>{
     if(!alive())return
     try{
      const sheet=await this.sheet(meta.pages[i>>4])
      if(!alive())return
      this.paint(sheet,i%4*size,Math.floor(i/4)%4*size,size,size)
+     this.frame=i
+     this.onFrame?.(i)
+     if(!deadline)deadline=performance.now()
+     deadline=Math.max(performance.now(),deadline+period)
      if(i%16===6&&meta.pages[(i>>4)+1])this.sheet(meta.pages[(i>>4)+1]).catch(()=>{})
      if(++i>=meta.frames){if(!loop){this.timer=setTimeout(()=>alive()&&end?.(),1000/meta.fps);return}i=0}
-     this.timer=setTimeout(frame,1000/meta.fps)
+     this.timer=setTimeout(frame,Math.max(0,deadline-performance.now()))
     }catch(e){bad(e)}
    }
    await frame()
   }
+  // Use the original RGBA sheets on WebKit, including 960 px pickup clips.
+  if(macDesktop)return sprites()
   const dragClip=['lift','hang','land'].includes(meta.id)
   // Test real decoded pixels. Some video backends claim VP9 but discard alpha.
   try{

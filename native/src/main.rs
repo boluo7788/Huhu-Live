@@ -1,11 +1,20 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod desktop;
+#[cfg(target_os = "macos")]
+mod mac;
 mod pets;
+#[cfg(target_os = "macos")]
+use mac::{resources, root};
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+#[cfg(windows)]
+fn resources() -> PathBuf {
+    root()
+}
 use pets::{active_dir, creator};
 use serde_json::{json, Value};
 use std::{
     fs,
-    os::windows::process::CommandExt,
     path::PathBuf,
     process::Command,
     sync::atomic::{AtomicBool, Ordering},
@@ -61,6 +70,7 @@ async fn set_language(app: AppHandle, english: bool) -> R<()> {
     }
     Ok(())
 }
+#[cfg(windows)]
 fn root() -> PathBuf {
     let mut p = std::env::current_exe()
         .unwrap()
@@ -171,7 +181,10 @@ async fn ready(app: AppHandle) {
     if !s["startQuiet"].as_bool().unwrap_or(false) {
         studio(&app);
     }
-    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.1 ready");
+    let _ = fs::write(
+        root().join("work/startup.log"),
+        concat!("Huhu-Live ", env!("CARGO_PKG_VERSION"), " ready"),
+    );
 }
 fn home(app: &AppHandle) {
     let w = pet(app);
@@ -199,10 +212,14 @@ fn action(app: AppHandle, op: String) -> R<()> {
         "exports" | "out" => {
             let dir = root().join("exports");
             fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            Command::new("explorer.exe")
-                .arg(dir)
-                .spawn()
-                .map_err(|e| e.to_string())?;
+            Command::new(if cfg!(windows) {
+                "explorer.exe"
+            } else {
+                "/usr/bin/open"
+            })
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
         }
         "random" | "sit" | "sleep" => {
             desktop::MANUAL.store(false, Ordering::Relaxed);
@@ -223,10 +240,14 @@ fn action(app: AppHandle, op: String) -> R<()> {
         "inbox" | "library" | "work" | "references" => {
             let p = active_dir().join(&op);
             fs::create_dir_all(&p).map_err(|e| e.to_string())?;
-            Command::new("explorer.exe")
-                .arg(p)
-                .spawn()
-                .map_err(|e| e.to_string())?;
+            Command::new(if cfg!(windows) {
+                "explorer.exe"
+            } else {
+                "/usr/bin/open"
+            })
+            .arg(p)
+            .spawn()
+            .map_err(|e| e.to_string())?;
         }
         _ => return Err(crate::tr("未知操作", "Unknown operation").into()),
     }
@@ -284,10 +305,11 @@ async fn process(app: AppHandle, id: String) -> R<String> {
         let mut cmd = creator();
         let mut child = cmd
             .current_dir(root())
-            .args(["-X", "utf8", "-u", "tools/importer.py", &id])
+            .args(["-X", "utf8", "-u"])
+            .arg(resources().join("tools/importer.py"))
+            .arg(&id)
             .env("HUHU_PET", active_dir())
             .env("HUHU_LANG", lang())
-            .creation_flags(0x08000000)
             .stdout(std::process::Stdio::piped())
             .stderr(std::process::Stdio::inherit())
             .spawn()
@@ -380,17 +402,24 @@ fn drag(app: AppHandle, dx: f64, dy: f64) {
         .ok();
     }
 }
+#[cfg(windows)]
 #[link(name = "user32")]
 extern "system" {
     fn GetAsyncKeyState(k: i32) -> i16;
     fn GetLastInputInfo(ptr: *mut [u32; 2]) -> i32;
 }
+#[cfg(windows)]
 #[link(name = "kernel32")]
 extern "system" {
     fn GetTickCount() -> u32;
 }
 #[tauri::command]
 fn idle() -> u32 {
+    #[cfg(target_os = "macos")]
+    {
+        mac::idle()
+    }
+    #[cfg(windows)]
     unsafe {
         let mut data = [8u32, 0];
         if GetLastInputInfo(&mut data) != 0 {
@@ -429,7 +458,12 @@ fn main() {
         return;
     }
     let _guard = lock;
-    let _ = fs::write(root().join("work/startup.log"), "Huhu-Live 0.1.1 started");
+    let _ = fs::write(
+        root().join("work/startup.log"),
+        concat!("Huhu-Live ", env!("CARGO_PKG_VERSION"), " started"),
+    );
+    #[cfg(target_os = "macos")]
+    mac::seed().expect("Could not initialize Huhu-Live data");
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             desktop::agenda,
@@ -490,19 +524,21 @@ fn main() {
                 .tooltip("Huhu-Live")
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&m)
-                .show_menu_on_left_click(false)
+                .show_menu_on_left_click(cfg!(target_os = "macos"))
                 .on_menu_event(|app, e| {
                     action(app.clone(), e.id.as_ref().into()).ok();
                 })
                 .on_tray_icon_event(|t, e| {
-                    if matches!(
-                        e,
-                        TrayIconEvent::Click {
-                            button: MouseButton::Left,
-                            button_state: MouseButtonState::Up,
-                            ..
-                        }
-                    ) {
+                    if cfg!(windows)
+                        && matches!(
+                            e,
+                            TrayIconEvent::Click {
+                                button: MouseButton::Left,
+                                button_state: MouseButtonState::Up,
+                                ..
+                            }
+                        )
+                    {
                         studio(t.app_handle());
                     }
                 })
@@ -522,6 +558,14 @@ fn main() {
                 }
             }
         })
-        .run(tauri::generate_context!())
-        .expect("Huhu-Live failed");
+        .build(tauri::generate_context!())
+        .expect("Huhu-Live failed")
+        .run(|_app, _event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = _event {
+                desktop::MANUAL.store(false, Ordering::Relaxed);
+                desktop::visibility(_app, true);
+                studio(_app);
+            }
+        });
 }

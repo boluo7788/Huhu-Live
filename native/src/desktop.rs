@@ -120,6 +120,7 @@ pub async fn position_panel(app: AppHandle, width: f64, height: f64, focus: bool
     result.map_err(|e| e.to_string())
 }
 
+#[cfg(windows)]
 #[link(name = "user32")]
 extern "system" {
     fn GetCursorPos(p: *mut [i32; 2]) -> i32;
@@ -129,6 +130,7 @@ extern "system" {
     fn GetDpiForWindow(h: isize) -> u32;
     fn IsWindowVisible(h: isize) -> i32;
 }
+#[cfg(windows)]
 fn fullscreen(w: &tauri::WebviewWindow) -> bool {
     unsafe {
         let h = GetForegroundWindow();
@@ -167,8 +169,11 @@ pub fn visibility(a: &AppHandle, on: bool) {
 }
 pub fn run(a: AppHandle) {
     let w = pet(&a);
-    let Ok(hwnd) = w.hwnd() else { return };
-    let h = hwnd.0 as isize;
+    #[cfg(windows)]
+    let h = match w.hwnd() {
+        Ok(hwnd) => hwnd.0 as isize,
+        Err(_) => return,
+    };
     let request = root().join("work/show.request");
     let mut prev = None;
     let mut dragging = false;
@@ -189,7 +194,10 @@ pub fn run(a: AppHandle) {
                 visibility(&a, true);
                 studio(&a)
             }
+            #[cfg(windows)]
             let hidden = ZEN.load(Relaxed) && !dragging && fullscreen(&w);
+            // Native macOS full-screen Spaces exclude regular desktop windows.
+            #[cfg(windows)]
             if HIDDEN.swap(hidden, Relaxed) != hidden && !MANUAL.load(Relaxed) {
                 visibility(&a, !hidden)
             }
@@ -205,27 +213,40 @@ pub fn run(a: AppHandle) {
         {
             a.emit_to("desk", "alarm", ()).ok();
         }
-        let mut p = [0; 2];
-        let mut rect = [0; 4];
-        unsafe {
+        #[cfg(windows)]
+        let sample = unsafe {
+            let mut p = [0; 2];
+            let mut rect = [0; 4];
             if IsWindowVisible(h) == 0
                 || GetCursorPos(&mut p) == 0
                 || GetWindowRect(h, &mut rect) == 0
             {
-                prev = None;
-                dragging = false;
-                continue;
+                None
+            } else {
+                Some((
+                    p,
+                    rect,
+                    GetAsyncKeyState(1) < 0,
+                    GetDpiForWindow(h).max(1) as f64 / 96.,
+                ))
             }
+        };
+        #[cfg(target_os = "macos")]
+        let sample = mac::cursor(&w);
+        let Some((p, rect, down, k)) = sample else {
+            prev = None;
+            dragging = false;
+            continue;
+        };
+        {
             let inside = p[0] >= rect[0] && p[1] >= rect[1] && p[0] < rect[2] && p[1] < rect[3];
             if !inside && prev.is_none() {
                 continue;
             }
-            let down = GetAsyncKeyState(1) < 0;
             let key = (p, rect, down);
             if prev == Some(key) {
                 continue;
             }
-            let k = GetDpiForWindow(h).max(1) as f64 / 96.;
             w.emit_to(
                 "pet",
                 "cursor",
