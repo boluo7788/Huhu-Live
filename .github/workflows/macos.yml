@@ -2,18 +2,30 @@ name: macOS Universal
 on:
   push:
     branches: [macos-preview]
+    paths:
+      - '.github/workflows/macos.yml'
+      - 'native/**'
+      - 'ui/**'
+      - 'tools/**'
+      - 'build/macos.*'
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac runner for a single manual build
+        type: choice
+        options: [macos-26-intel, macos-15, macos-26, macos-15-intel]
+        default: macos-26-intel
 permissions:
   contents: read
 concurrency:
-  group: universal-${{ github.ref }}
+  group: huhu-universal-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15-intel, macos-26]
+        runner: ${{ inputs.runner && fromJSON(format('["{0}"]', inputs.runner)) || fromJSON('["macos-26-intel","macos-15"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 55
     env:
@@ -77,3 +89,27 @@ jobs:
             release/*.sha256
           if-no-files-found: error
           compression-level: 0
+  cross-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check playback, planner and Mac packaging script
+        run: |
+          node tools/test_playback.cjs
+          node tools/test_planner.cjs
+          bash -n build/macos.sh
+          python3 -m py_compile build/macos.py
+      - name: Type-check both Mac targets independently of Mac runner availability
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "13.0"
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          mkdir -p native/icons
+          python3 -m venv "$RUNNER_TEMP/check"
+          source "$RUNNER_TEMP/check/bin/activate"
+          python3 -m pip install Pillow
+          python3 -c "from PIL import Image; Image.open('site/media/A.webp').convert('RGBA').resize((512,512)).save('native/icons/icon.png')"
+          cargo check --locked --manifest-path native/Cargo.toml --tests --bins --target aarch64-apple-darwin --target x86_64-apple-darwin
