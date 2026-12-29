@@ -42,12 +42,12 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
         print('verified installed files',len(z.namelist()),flush=True)
 src=r/'Huhu-Live-Source.zip'
 with zipfile.ZipFile(src,'w',zipfile.ZIP_DEFLATED) as z:
-    files=[P(n) for n in ['native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/build.rs','native/Store.cs','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
+    files=[P(n) for n in ['native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/tauri.macos.conf.json','.github/workflows/macos.yml','native/build.rs','native/Store.cs','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
     # Only ship the public guides and the build tools used by this checkout.
     files.extend(P('docs')/name for name in (
-        'user-guide.md','user-guide.en.md','development.md','development.en.md'))
+        'user-guide.md','user-guide.en.md','development.md','development.en.md','macos.md','macos.en.md'))
     files.extend(P('build')/name for name in (
-        'Setup.cs','creator.py','helper.py','release.py','seed.py','sign_release.py','web.py'))
+        'Setup.cs','macos.py','macos.sh','creator.py','helper.py','release.py','seed.py','sign_release.py','web.py'))
     for folder in ['ui','native/src','tests','tools']:
         files.extend(f for f in P(folder).rglob('*') if f.is_file() and f.suffix in {'.cs','.rs','.js','.html','.css','.txt','.cjs','.py','.json'})
     for f in files:

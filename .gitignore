@@ -56,3 +56,8 @@ __pycache__/
 !/docs/development.md
 !/docs/development.en.md
 !/docs/releases/
+
+!/docs/macos.md
+!/docs/macos.en.md
+*.dmg
+*.dmg.sha256

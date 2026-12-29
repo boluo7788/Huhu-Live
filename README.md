@@ -8,7 +8,7 @@
   <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a>
 </p>
 
-<p align="center">住在 Windows 桌面上的小猫。你负责专注，它负责偶尔踩到键盘。</p>
+<p align="center">住在桌面上的小猫。你负责专注，它负责偶尔踩到键盘。</p>
 
 <p align="center">
   <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>下载 Windows x64 便携版</strong></a> &nbsp;·&nbsp;
@@ -20,6 +20,10 @@
 这是呼呼，俺最喜欢的猫。按住它拎起来，四只脚都离地了，两只前爪还在踩空气。松开手，它又端端正正地坐好了。
 
 ## 把呼呼带回家
+
+使用 Mac？请看 [macOS 体验版安装与使用指南](docs/macos.md)。
+
+### Windows
 
 1. [下载 Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip)，完整解压到一个新的可写文件夹。
 2. 双击 **`Huhu-Live.exe`**。31 个动作都在里面，不用注册。

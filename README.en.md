@@ -8,7 +8,7 @@
   <a href="README.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong>
 </p>
 
-<p align="center">A little cat for your Windows desktop. You focus. Huhu occasionally steps on the keyboard.</p>
+<p align="center">A little cat for your desktop. You focus. Huhu occasionally steps on the keyboard.</p>
 
 <p align="center">
   <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>Download for Windows x64</strong></a> &nbsp;·&nbsp;
@@ -20,6 +20,10 @@
 Meet Huhu, my favorite cat. Pick Huhu up and watch those front paws keep paddling in midair. Let go and Huhu sits down as if nothing happened.
 
 ## Bring Huhu home
+
+On a Mac? See the [macOS preview guide](docs/macos.en.md).
+
+### Windows
 
 1. [Download the Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip) and extract it to a new folder you can write to.
 2. Double-click **`Huhu-Live.exe`**. All 31 animations are included. No account required.
