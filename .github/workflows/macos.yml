@@ -18,10 +18,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: huhu-universal-${{ github.ref }}
+  group: huhu-mac-release-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
+    if: ${{ !contains(github.event.head_commit.message, '[check only]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +33,7 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
       CARGO_TERM_COLOR: never
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-python@v6
@@ -90,10 +91,15 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   cross-check:
+    env:
+      CC_aarch64_apple_darwin: clang
+      CC_x86_64_apple_darwin: clang
+      AR_aarch64_apple_darwin: llvm-ar
+      AR_x86_64_apple_darwin: llvm-ar
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Check playback, planner and Mac packaging script
