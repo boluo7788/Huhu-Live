@@ -8,6 +8,83 @@ const output=path.join(root,'work','skins')
 const source=n=>pathToFileURL(path.join(root,'ui',n)).href
 const pic=fs.readFileSync(path.join(root,'site/media/A.webp')).toString('base64')
 const preset=require('../examples/osmanthus.json')
+// A pointer crossing a gap must never manufacture a first-row selection.
+async function checkMenuPointer(desk,locale){
+ const failures=[]
+ for(const id of ['A','B','C','D','E']){
+  await desk.mouse.move(328,570)
+  await desk.evaluate(async id=>{
+   s=Planner.init(null);s.theme=id
+   await openPanel('menu',false)
+  },id)
+  const menu=desk.locator('#panel.menu')
+  const first=menu.locator('[data-a="focus"]')
+  const moves=menu.locator('[data-a="moves"]')
+  const bounds=await moves.boundingBox()
+  const firstBox=await first.boundingBox()
+  const hr=await menu.locator('hr').boundingBox()
+  const frame=await menu.boundingBox()
+  const x=bounds.x+bounds.width/2
+  const snapshot=async(label,action='')=>{
+   const actual=await desk.evaluate(()=>{
+    const rows=Array.from(panel.querySelectorAll('.row'))
+    const neutral=getComputedStyle(rows.find(r=>!r.matches(':hover')&&r.dataset.a!=='focus'))
+    return {
+     page,started:!!s.timer,
+     hover:rows.filter(r=>r.matches(':hover')).map(r=>r.dataset.a).join(','),
+     lit:rows.filter(r=>{
+      const cs=getComputedStyle(r)
+      return cs.backgroundColor!==neutral.backgroundColor||cs.color!==neutral.color||cs.fontWeight!==neutral.fontWeight
+     }).map(r=>r.dataset.a).join(','),
+     selected:document.activeElement?.dataset.a||''
+    }
+   })
+   if(actual.page!=='menu'||actual.started||actual.hover!==action||actual.lit!==action)
+    failures.push([id,label,actual.hover,actual.lit,actual.page,actual.selected])
+  }
+  await snapshot('open')
+  for(const row of await menu.locator('.row').all()){
+   await row.hover()
+   await snapshot('each row',await row.getAttribute('data-a'))
+  }
+  await desk.mouse.move(x,bounds.y+10)
+  await snapshot('moves','moves')
+  await desk.mouse.move(x,bounds.y-2)
+  await snapshot('margin')
+  await desk.mouse.move(x,hr.y+.5)
+  await snapshot('divider')
+  await desk.mouse.click(x,hr.y+.5)
+  await snapshot('divider click')
+  await desk.mouse.move(x,firstBox.y-3)
+  await snapshot('above first')
+  await desk.mouse.move(x,frame.y+6)
+  await snapshot('top')
+  await desk.mouse.move(328,570)
+  await snapshot('outside')
+  await desk.keyboard.press('Tab')
+  for(let i=0;i<4&&!(await desk.evaluate(()=>document.activeElement?.matches('.row')));i++)await desk.keyboard.press('Tab')
+  assert(await desk.evaluate(()=>document.activeElement.matches('.row:focus-visible')&&getComputedStyle(document.activeElement).outlineStyle!=='none'))
+  await desk.mouse.move(x,bounds.y+12)
+  await snapshot('switch keyboard to mouse','moves')
+  if(id==='D'){
+   await desk.mouse.move(bounds.x+1,bounds.y+1)
+   await snapshot('pixel corner','moves')
+  }
+  await desk.mouse.move(x,bounds.y+1)
+  await desk.mouse.down()
+  assert.deepEqual(await moves.boundingBox(),bounds,'Pressing a menu row must not move it')
+  await desk.mouse.up()
+  await desk.waitForFunction(()=>page==='moves')
+  await desk.evaluate(()=>openPanel('menu',false))
+  await desk.mouse.move(328,570)
+  await first.focus()
+  await desk.keyboard.press('Enter')
+  await desk.waitForFunction(()=>page==='focus')
+ }
+ console.log(locale,'pointer checks',failures.length,'unexpected transitions',JSON.stringify(failures.slice(0,9)))
+ assert.equal(failures.length,0)
+ await desk.evaluate(()=>{s=Planner.init(null)})
+}
 async function exercise(browser,locale){
  const ctx=await browser.newContext({locale,viewport:{width:340,height:600},colorScheme:'light'})
  const issues=[]
@@ -35,6 +112,7 @@ async function exercise(browser,locale){
  }
  await desk.goto(source('desk.html'))
  await desk.waitForFunction(()=>!!window.sent)
+ await checkMenuPointer(desk,locale)
  await pet.goto(source('index.html'))
  await pet.waitForFunction(()=>!!window.events['agenda-update'])
  await desk.evaluate(async()=>{

@@ -16,15 +16,14 @@ button:focus-visible{outline:2px dotted currentColor;outline-offset:1px}
 .B :is(input,select,textarea):not([type=checkbox]):focus{outline-offset:-2px}
 button:enabled:hover,button.on,button.primary{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}
-button:active{transform:translateY(1px)}
+button:not(.row):active{transform:translateY(1px)}
 header button{width:19px;height:19px;border-width:1.5px;font:700 16px/1 Consolas;padding:0}
 .row{width:100%;height:41px;padding:0 12px;gap:12px;justify-content:flex-start;border:0}
+.row:focus-visible{outline-offset:-3px}
 .row:enabled:hover svg,button.on svg{filter:invert(1)}
 .row span{margin-right:auto}
 .row em,.row small{font:700 17px Consolas;text-align:center}
 .menu section{padding:7px}
-.A .menu section:not(:has(.row:hover)) .row:first-child{color:white;background:#141414}
-.A .menu section:not(:has(.row:hover)) .row:first-child svg{filter:invert(1)}
 hr{border:0;height:1px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);margin:8px 4px}
 button.big{width:100%;margin-top:12px}
 .set,.line,.form,.task,.ticker{justify-content:space-between}
@@ -65,7 +64,7 @@ h4{margin:6px 0 10px}
 .B .menu header{display:none}
 .B header{border:0;padding:8px 12px 0}.B header button{border:0}
 .B .row em{display:none}
-.B .row:first-child{font-weight:700}.B hr{background:#14141433}
+.B hr{background:#14141433}
 .B .alert header{display:none}
 .C{--ink:#fafafa;--bg:#141414;--r:0px;color-scheme:dark;padding:5px 9px 8px 5px}
 .C #panel{box-shadow:0 0 0 2px #141414,0 4px 0 2px #141414;border-radius:2px}
@@ -74,8 +73,6 @@ h4{margin:6px 0 10px}
 .C header svg.cat{filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white) drop-shadow(0 -1px white)}
 .C .hud{gap:3px}
 .C .meter i{mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px);border:0;background:linear-gradient(90deg,#fff var(--val),#555 var(--val))}
-.C .menu section:not(:has(.row:hover)) .row:first-child{background:white;color:#141414}
-.C .menu section:not(:has(.row:hover)) .row:first-child svg{filter:invert(1)}
 .C .primary{clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
 
 .C #panel{border-radius:0;box-shadow:none;outline:2px solid #141414}
