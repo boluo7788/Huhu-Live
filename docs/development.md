@@ -50,3 +50,11 @@ python -X utf8 build/web.py --serve
 .huhupet 和 .huhuproject 是 ZIP 容器，使用斜线分隔的相对路径。根目录 manifest.json 有 schema、name、species、description、author、license、favorite、behavior、custom、quality。behavior.weights 是动作标识到 0–10 的映射。quality.default 是全局输出规格，对应动作键可以覆盖。自定义动作包含 id、title、seconds、story、route 和 trigger。标准动作见 tools/shots.txt，路线使用 A、B、C 两个字符分别表示起始和结束姿态。
 
 poses/A.webp 必需，B.webp、C.webp、avatar.webp 可选。library 中每项动作的 JSON 与文件同名，包含 id、video、thumb、pages、size、frames、fps、checks、hash、exits 等。size 是图集每帧的尺寸。播放主片时应读取视频实际宽度。图集按每行四帧、每页最多十六帧排列。项目包另允许 references/ref-*.webp 和 inbox/*.mp4。包内无运行时脚本、绝对路径、个人提醒和全局设置。
+
+## 皮肤开发
+
+`ui/skins.js` 负责皮肤定义、颜色校验与图标。随身面板和计时器使用 `ui/skins.css`，宠物之家与工坊复用同一组颜色变量。系统外观变化通过事件同步。皮肤设置和日程一起保存，切换宠物时共用。
+
+复制 [osmanthus.json](../examples/osmanthus.json) 即可制作配色。保留 version 1，id 使用 skin- 加 1 至 32 位小写英文字母、数字或连字符。name 与可选的 nameEn 最多 32 个字符。base 选 D（日系 16-bit）或 E（极简像素）。在 colors 中用 #RRGGBB 指定 paper 底色、ink 文字、pick 选中行、accent 主按钮和 onAccent 按钮文字。正文对底色、选中行及主按钮文字对按钮的对比度至少为 4.5 比 1。单文件上限 16 KB，可保存 12 个自定义皮肤。仅颜色和名称等声明式数据会生效。
+
+使用安装了 playwright-core 和 Edge 的 Windows 环境运行 `node tests/skins.cjs` 与 `node tests/forms.cjs`。前者将真实渲染的菜单、时钟和设置截图保存在 work/skins。运行 `node tests/desktop.cjs` 验证已编译程序的跨窗口同步。

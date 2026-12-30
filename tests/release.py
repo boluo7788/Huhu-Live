@@ -15,9 +15,9 @@ with zipfile.ZipFile(root/'Huhu.huhupet') as z:
  print('31 actions match, hang 960')
 with zipfile.ZipFile(root/'Huhu-Live-Portable.zip') as p,zipfile.ZipFile(root/'Huhu-Live-Source.zip') as src:
  guides={n for n in src.namelist() if n.startswith('Huhu-Live/docs/')}
- assert guides=={'Huhu-Live/docs/'+x for x in ('development.md','development.en.md','user-guide.md','user-guide.en.md')}
+ assert guides=={'Huhu-Live/docs/'+x for x in ('development.md','development.en.md','user-guide.md','user-guide.en.md','macos.md','macos.en.md')}
  for archive in (src,p):
-  assert all('Huhu-Live/'+n in archive.namelist() for n in ('README.md','README.en.md'))
+  assert all('Huhu-Live/'+n in archive.namelist() for n in ('README.md','README.en.md','examples/osmanthus.json'))
  for name in p.namelist()+src.namelist():
   assert not name.lower().endswith(('.mp4','.jpeg','.jpg','settings.json','organizer.json','.previous','.log')) and '/references/' not in name,name
  for name in src.namelist():

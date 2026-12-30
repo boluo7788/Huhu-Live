@@ -20,7 +20,7 @@ assert P('creator.sha256').exists(),'先构建离线组件或提供配套校验�
 dest=r/'Huhu.huhupet'
 out=sp.check_output([str(b/'Huhu.Store.exe'),'share'],input=b'{"key":"huhu"}').decode('utf-8-sig')
 P(out).replace(dest)
-static=['Huhu-Live.exe','Huhu.Store.exe','creator.sha256','tools/importer.py','tools/eco.py','tools/shots.txt','tools/shots.en.txt','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md']
+static=['examples/osmanthus.json','Huhu-Live.exe','Huhu.Store.exe','creator.sha256','tools/importer.py','tools/eco.py','tools/shots.txt','tools/shots.en.txt','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md']
 portable=r/'Huhu-Live-Portable.zip'
 with zipfile.ZipFile(dest) as pet,zipfile.ZipFile(portable.with_suffix('.zip.part'),'w',zipfile.ZIP_STORED) as zip:
     assert pet.testzip() is None
@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
         print('verified installed files',len(z.namelist()),flush=True)
 src=r/'Huhu-Live-Source.zip'
 with zipfile.ZipFile(src,'w',zipfile.ZIP_DEFLATED) as z:
-    files=[P(n) for n in ['native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/tauri.macos.conf.json','.github/workflows/macos.yml','native/build.rs','native/Store.cs','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
+    files=[P(n) for n in ['examples/osmanthus.json','native/Cargo.toml','native/Cargo.lock','native/tauri.conf.json','native/tauri.macos.conf.json','.github/workflows/macos.yml','native/build.rs','native/Store.cs','README.md','README.en.md','NOTICE.md','LICENSE','ASSETS-LICENSE.md','.gitignore']]
     # Only ship the public guides and the build tools used by this checkout.
     files.extend(P('docs')/name for name in (
         'user-guide.md','user-guide.en.md','development.md','development.en.md','macos.md','macos.en.md'))

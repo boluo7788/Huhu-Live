@@ -159,7 +159,7 @@ async function ingest(id,file){
 }
 if(native){
  const sync=s=>{
-   document.body.dataset.skin=s.theme||'A'
+   Skins.apply(document.body,Skins.current(s,false))
    $('timer').textContent=s.timer?(s.timer.paused?L('继续计时',"Resume"):s.timer.phase==='break'?L('休息中',"On break"):L('专注中',"Focusing")):L('开始专注',"Focus")
  }
  $('timer').onclick=()=>op('focus')

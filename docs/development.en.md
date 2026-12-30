@@ -46,3 +46,11 @@ python -X utf8 build/web.py --serve
 Both formats use ZIP with relative forward-slash paths. manifest.json includes schema, name, species, description, author, license, favorite, behavior, custom and quality. behavior.weights maps IDs to 0–10. Per-action quality overrides quality.default. Custom entries have id, title, seconds, story, route and trigger. Each two-letter route names start and end poses among A, B and C.
 
 poses/A.webp is required. B.webp, C.webp and avatar.webp are optional. Action JSON files under library match the ID and include video, thumb, pages, size, frames, fps, checks, hash and exits. Size describes atlas frames. Use actual video width for master playback. Atlases hold four frames per row and up to sixteen per page. Private projects may include references/ref-*.webp and inbox/*.mp4. Packages exclude executable scripts, absolute paths, reminders and global settings.
+
+## Developing skins
+
+`ui/skins.js` owns presets, validation and icons. The quick panel and clock use `ui/skins.css`. Pet Home and Studio share the same palette variables. System appearance changes are event-driven. Skin preferences are stored with the organizer and shared across pets.
+
+Copy [osmanthus.json](../examples/osmanthus.json). Keep version 1. Use an id beginning with skin- followed by 1–32 lowercase letters, digits or hyphens. Set name and optional nameEn to at most 32 characters. Set base to D for 16-bit Sky or E for Soft Pixel. Use #RRGGBB for paper, ink, pick (selected row), accent (primary button) and onAccent (button text). Ink on paper and pick, and onAccent on accent, require at least 4.5 to 1 contrast. Only declarative palette data is used. The limit is 16 KB per file and 12 imported skins.
+
+With playwright-core and Edge installed on Windows, run `node tests/skins.cjs` and `node tests/forms.cjs`. The former saves rendered panels and clocks in work/skins. Run `node tests/desktop.cjs` for native cross-window tests.

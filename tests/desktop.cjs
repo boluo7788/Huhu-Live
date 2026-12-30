@@ -53,6 +53,20 @@ try{
  const desk=browser.contexts().flatMap(c=>c.pages()).find(p=>p.url().endsWith('desk.html'))
  await desk.click('[data-a=start]',{timeout:8000})
  await pet.waitForSelector('#clock')
+ // Exercise the packaged WebViews, native persistence and cross-window events.
+ for(const skin of ['D','E','A']){
+  await pet.evaluate(()=>invoke('action',{op:'options'}))
+  await desk.waitForSelector('[data-a="theme:'+skin+'"]',{timeout:8000})
+  await desk.click('[data-a="theme:'+skin+'"]')
+  await pet.waitForFunction(id=>clock.dataset.skin===id&&clock.style.display==='flex',skin)
+  await studio.waitForFunction(id=>document.body.dataset.skin===id,skin)
+  assert.equal(JSON.parse(fs.readFileSync(path.join(test,'organizer.json'),'utf8')).theme,skin)
+  await desk.evaluate(()=>openPanel('menu',false))
+  await wait(200)
+  assert.equal(await desk.locator('.menu .row').count(),skin==='A'?6:5)
+  await desk.evaluate(()=>closePanel())
+ }
+ console.log('PASS native theme switching, timer continuity and persisted organizer')
  await studio.click('[data-do="new"]')
  await studio.fill('#petName','小鹿测试')
  await studio.fill('#species','鹿')

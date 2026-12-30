@@ -1,0 +1,130 @@
+/* The small launcher and the pet clock share exactly the same palette. */
+body.D,body.E{
+ --bg:var(--skin-paper);--ink:var(--skin-ink);--edge:1px;
+ --rule:color-mix(in srgb,var(--ink) 19%,var(--bg));
+ font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+ font-size:14px;line-height:1.45
+}
+:is(.D,.E) #panel{border-color:var(--rule)}
+:is(.D,.E) #panel.menu{width:204px}
+:is(.D,.E) header{border-color:var(--rule);height:39px;padding:0 10px}
+:is(.D,.E) header button{width:25px;height:25px;font:600 21px/1 Arial,sans-serif;border:none}
+:is(.D,.E) hr{background:var(--rule);margin:8px 6px}
+:is(.D,.E) :is(button,input,select){border-color:var(--rule)}
+:is(.D,.E) :is(button:enabled:hover,button.on,button.primary){
+ background:var(--skin-accent);color:var(--skin-onAccent);border-color:var(--skin-accent);box-shadow:none
+}
+:is(.D,.E) button.primary:hover{box-shadow:inset 0 0 0 2px var(--skin-onAccent)}
+:is(.D,.E) .row{font-size:14px;gap:10px;line-height:1.25;padding:0 11px;min-height:36px;height:auto;text-align:left;white-space:normal;overflow-wrap:anywhere}
+:is(.D,.E) .row span{min-width:0}
+:is(.D,.E) .row em{font:400 19px/1 Arial;opacity:.65}
+:is(.D,.E) .row small{font:600 12px/18px "Segoe UI",sans-serif;min-width:18px;opacity:1}
+:is(.D,.E) .row:enabled:hover svg{filter:none}
+:is(.D,.E) .menu section:not(:has(.row:hover,.row:focus-visible)) .row:first-child,
+:is(.D,.E) .row:is(:enabled:hover,:focus-visible){
+ background:var(--skin-pick);color:var(--ink);font-weight:700;box-shadow:none
+}
+:is(.D,.E) .form input[type=checkbox]{accent-color:var(--skin-accent)}
+:is(.D,.E) input:focus,:is(.D,.E) select:focus{outline-color:var(--ink);outline-offset:0}
+:is(.D,.E) .ticker{font-variant-numeric:tabular-nums}
+:is(.D,.E) .meter i{height:7px;border:0;background:linear-gradient(to right,var(--ink) var(--val),var(--rule) var(--val))}
+:is(.D,.E) .hint,:is(.D,.E) .mute{opacity:1}
+
+/* Soft Pixel */
+body.E{--r:7px;font-weight:400}
+.E #panel{border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 10%,var(--bg));box-shadow:0 3px 6px #18292924}
+.E .menu header{display:none}
+.E .menu section{padding:7px}
+.E .row{min-height:39px;font-size:13px;padding-inline:11px 13px}
+.E .row small{background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:5px;padding:0 4px;font-size:11px}
+.E hr{margin:5px 6px;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.E .meter i{border-radius:5px}
+.E .ticker,#clock.E{font-family:"Segoe UI","PingFang SC",sans-serif}
+#clock.E{
+ top:3%;padding:0 15px;min-width:min(122px,78vw);height:clamp(26px,13.5vw,43px);
+ font-size:clamp(15px,7vw,21px);border-radius:50px;gap:8px;box-sizing:border-box;
+ font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:0 3px 7px #152e4026;
+ background:var(--skin-paper);color:var(--skin-ink);border:1px solid transparent
+}
+#clock.E[data-skin=E]{background:#fffcf6;color:#213936}
+#clock.E[data-break=true],#clock.E[data-paused=true]{background:var(--skin-pick);color:var(--skin-ink)}
+
+/* 16-bit Sky. The silhouette is one continuous stepped border, even at 125% scale. */
+body.D,#clock.D{
+ --cut:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))
+}
+body.D{filter:drop-shadow(0 4px var(--ink));--r:2px;font-weight:600}
+.D #panel,#clock.D{isolation:isolate;background:var(--skin-ink);border:0;box-shadow:none;clip-path:var(--cut)}
+.D #panel{position:relative;padding:3px}
+.D #panel:before,#clock.D:before{content:"";position:absolute;z-index:-1;inset:3px;clip-path:var(--cut);background:var(--skin-paper)}
+.D header{background:var(--skin-pick);border-bottom:2px solid var(--ink);margin:0 3px}
+.D .menu header{height:38px;display:block;background:none;padding:0;border:0}
+.sky{
+ position:relative;height:34px;margin:0 -3px;clip-path:polygon(0 6px,4px 6px,4px 3px,7px 3px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 3px,calc(100% - 4px) 3px,calc(100% - 4px) 6px,100% 6px,100% 100%,0 100%);
+ background:linear-gradient(#72afe8 0 26%,#8fc5f5 26% 58%,#b8e0fd 58% calc(100% - 4px),#6d9c44 calc(100% - 4px) calc(100% - 2px),#b3d46a calc(100% - 2px))
+}
+.sky svg{position:absolute;bottom:9px;left:6%}
+.sky svg:nth-child(2){left:31%;bottom:16px}
+.sky svg:nth-child(3){left:58%;bottom:1px}
+.sky svg:nth-child(4){left:80%;bottom:15px}
+.D .menu section{padding:5px 6px 7px}
+.D .menu .row{min-height:34px}
+.D .row em{width:7px;height:12px;font-size:0;background:currentColor;clip-path:polygon(0 0,40% 0,40% 20%,70% 20%,70% 40%,100% 40%,100% 60%,70% 60%,70% 80%,40% 80%,40% 100%,0 100%,0 70%,35% 70%,35% 30%,0 30%)}
+.D .menu section:not(:has(.row:hover,.row:focus-visible)) .row:first-child,
+.D .row:is(:enabled:hover,:focus-visible){clip-path:var(--cut);box-shadow:inset 0 -2px #dfa74d}
+.D .row:focus-visible{outline-offset:-5px}
+.D .menu hr{margin:6px}
+#clock.D{top:3%;color:var(--skin-ink);padding:10px 14px 14px;gap:9px}
+#clock.D:before{bottom:6px;box-shadow:inset 0 -3px #b6d2e7}
+#clock.D:after{content:"";height:3px;position:absolute;bottom:10px;left:13px;right:13px;background:linear-gradient(to right,var(--skin-accent) var(--progress),#bad3e4 var(--progress))}
+#clock.D .nums{width:calc(var(--digits) * clamp(2.25px,.92vw,3px));height:auto}
+#clock.D:focus-visible{outline-offset:-7px}
+#clock.D[data-paused=true]:after{background:var(--skin-ink)}
+#clock.D[data-break=true]:before{background:var(--skin-pick)}
+@media(max-width:250px){
+ #clock.D{padding:6px 10px 11px;gap:5px;top:2%}
+ #clock.D:after{bottom:8px;height:2px}
+ #clock.E{padding:0 9px;gap:4px;top:2%}
+}
+@media(max-width:225px){#clock:is(.E,.D) svg.sprite{display:block;width:13px;height:13px}}
+
+/* In-place previews are scoped to the selected skin's settings. */
+.skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+button.skin-card{display:flex;position:relative;flex-direction:column;justify-content:flex-start;gap:4px;padding:5px 2px;min-height:68px;border-radius:7px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);font-size:12px}
+.skin-card span{overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center}
+button.skin-card[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+button.skin-card[aria-pressed=true]:after{content:"✓";position:absolute;right:3px;top:3px;line-height:15px;width:15px;height:15px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px}
+.sample{width:53px;height:36px;box-sizing:border-box;padding:3px;display:block;border:1px solid var(--text);background:var(--paper);color:var(--text);overflow:hidden;pointer-events:none}
+.sample i{display:flex;align-items:center;gap:3px;height:13px;padding-inline:3px}
+.sample i:first-of-type{background:var(--pick)}
+.sample b{height:2px;width:16px;background:var(--mark)}
+.sample:is([data-base=A],[data-base=C]) i:first-of-type b{background:var(--paper)}
+.sample i:last-child b{margin-left:15px;background:var(--text)}
+.sample[data-base=B],.sample[data-base=E]{border-radius:5px}
+.sample[data-base=E]{border:1px solid #92ab9d}
+.sample[data-base=C]{border:2px double white}
+.sample[data-base=D]{border:2px solid var(--text);padding-top:0}
+.sample .sky{height:9px;clip-path:none}
+.sample .sky svg{display:none}
+.sample .sky svg:nth-child(3){display:block;width:12px;height:9px;bottom:0;left:48%}
+.sample[data-base=D] i{height:10px}
+#moreSkins{margin-top:8px}
+button.import-card{border-style:dashed;justify-content:center}
+.import-card i{height:36px;font:400 26px/36px "Segoe UI",sans-serif}
+#clock.E b{font-weight:650}
+#panel.options summary{min-height:33px;line-height:23px}
+#panel.options .form select{width:124px}
+#panel.options summary{display:list-item;cursor:pointer;font-size:13px;padding:5px 1px}
+#panel.options summary:focus-visible{outline:2px solid currentColor}
+#moreSkins select{overflow:hidden;text-overflow:ellipsis}
+#skinStatus{font-size:13px;overflow-wrap:anywhere}
+#skinStatus:not(:empty){margin-top:9px}
+
+#clock svg.nums{display:block}
+
+@media(max-width:185px){
+ #clock.D{padding:4px 9px 9px;top:1.25%}
+ #clock.D .nums{width:calc(var(--digits) * 2px)}
+ #clock.D:after{bottom:6px}
+ #clock.D:before{bottom:4px;box-shadow:none}
+}

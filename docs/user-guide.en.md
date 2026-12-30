@@ -11,6 +11,15 @@ Huhu-Live runs locally on Windows x64 with WebView2 and .NET Framework 4.8. The 
 - Run one instance per folder. Launching it again reopens the existing window. Avoid running separate versions together to prevent duplicate reminders. Right-click the tray icon to quit.
 - No private source clips or settings from other versions are included. Exit and back up the entire folder before upgrading. Use a fresh folder for a new installation. Export personal projects before removing the folder and any shortcut.
 
+## Skins
+
+In builds with the new skin system, right-click your pet and open **Settings**. Pick a preview card. Timers, tasks and reminders stay in place. The v0.1.1 download and initial Mac preview include the first three skins only.
+
+- Classic, Minimal and Arcade keep their original styling. **16-bit Sky** adds a cat, clouds and progress bar. **Soft Pixel** pairs a mint selection with an off-white panel and pill timer.
+- The two new quick menus pause and resume focus directly. Click the clock above your pet for full controls. Find **Pet Home** at the bottom of Settings. Expand **Recurring alerts** to edit health reminders.
+- Open **Manage appearance**, enable **Follow system**, then select light and dark skins separately. Selecting a card or importing a skin returns to manual mode.
+- Choose **Import skin** and open a local JSON file, such as the [Osmanthus sample](../examples/osmanthus.json). Colors are saved in organizer.json. Removing a custom skin from **Manage appearance** leaves the original file intact.
+
 ## Your pets
 
 In **Pet Home**, choose **Add a pet** with a transparent PNG or WebP. Names may repeat because IDs are unique. Choose any species. **Copy selected settings** carries over behavior, action definitions and output settings. Supply your own artwork.

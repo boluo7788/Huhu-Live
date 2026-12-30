@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "skin-osmanthus",
+  "name": "黛青桂雨",
+  "nameEn": "Osmanthus",
+  "base": "E",
+  "colors": {
+    "paper": "#163f43",
+    "ink": "#fff8d7",
+    "pick": "#295956",
+    "accent": "#ffd782",
+    "onAccent": "#163f43"
+  }
+}

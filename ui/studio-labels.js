@@ -69,7 +69,7 @@ Locale.translate({
   "全屏时自动避让": "Hide for full-screen apps",
   "启动时仅显示桌宠": "Start with pet only",
   "轻点摸摸，拖动拎起，右键呼出菜单。专注期间减少自主动作。默认高清。节能模式仅在显示尺寸不超过 384 个物理像素时使用小视频。": "Click to pet, drag to lift, right-click for the menu. Autoplay slows during focus. HD is the default. Eco uses smaller clips only at 384 physical pixels or less.",
-  "三套主题、专注与提醒设置 ↗": "Themes, focus and reminders ↗",
+  "皮肤、专注与提醒设置 ↗": "Themes, focus and reminders ↗",
   "移回主屏": "Recenter",
   "隐藏": "Hide",
   "显示": "Show",

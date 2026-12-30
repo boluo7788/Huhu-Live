@@ -10,13 +10,14 @@ function displayClock(){
  if(!t||!shownPet){clock.style.display='none';if(lastCursor&&!grip)cursor(lastCursor);return}
  const secs=Math.max(0,Math.ceil((t.paused?t.left:t.until-Date.now())/1000))
  const label=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')
- const theme=panelState.theme||'A',brk=t.phase==='break'
- clock.className=theme;clock.style.display='flex'
+ const skin=Skins.current(panelState,false),brk=t.phase==='break'
+ if(clock.dataset.skin!==skin.id)Skins.apply(clock,skin);clock.style.display='flex'
+ clock.style.setProperty('--digits',label.length*6-4)
  clock.dataset.paused=String(t.paused);clock.dataset.break=String(brk)
  clock.style.setProperty('--progress',Math.max(0,100-secs/Math.max(1,t.duration)*100000)+'%')
  clock.title=(brk?L('休息',"Break"):L('专注',"Focus"))+(t.paused?L(' · 暂停'," · Pause"):'')+' '+label+L(' · 点击控制'," · Click for controls")
  clock.setAttribute('aria-label',clock.title)
- clock.innerHTML=(t.paused?'Ⅱ':brk?L('休',"B"):sprite(theme==='C'?'kitty':'tomato',theme==='B'?16:20,false))+pixels(innerWidth>=350?2.5:2,label)
+ clock.innerHTML=Skins.timer(skin,label,t.paused,brk)
  if(!t.paused&&secs>0)clockTick=setTimeout(displayClock,Math.max(50,Math.min(1010,t.until-Date.now()-(secs-1)*1000+8)))
  if(lastCursor&&!grip)cursor(lastCursor)
 }
@@ -158,7 +159,7 @@ async function boot(){
  await invoke('ready')
  lib=await invoke('catalog')||{};cfg=await invoke('config')||{}
  rest('A')
- const setAgenda=data=>{const was=focused();panelState=data||{};displayClock()
+ const setAgenda=data=>{const was=focused();panelState=data||{};Skins.apply(clock,Skins.current(panelState,false));displayClock()
  if(was!==focused()&&!grip&&playing===loops[state])rest(state)}
  await listen('agenda-update',setAgenda)
  await listen('pet-visible',on=>{

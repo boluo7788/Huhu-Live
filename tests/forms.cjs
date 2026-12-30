@@ -10,15 +10,17 @@ const sizes=[[1060,750,1],[800,560,1.25],[800,502,1.5],[440,540,2]]
 const installChecks=()=>{
  window.checkFields=(scope,skin)=>{
   const errors=[]
-  const expected=skin==='C'?'rgb(250, 250, 250)':'rgb(20, 20, 20)'
+  const expected=skin==='D'?'rgb(32, 56, 91)':skin==='E'?'rgb(33, 61, 56)':skin==='C'?'rgb(250, 250, 250)':'rgb(20, 20, 20)'
   for(const el of scope.querySelectorAll('input,select,textarea')){
    if(!el.getClientRects().length)continue
+   const scroller=el.closest('section,.fields')
+   const start=scroller?.scrollTop||0
    const before=el.getBoundingClientRect()
    el.focus({preventScroll:true})
    const after=el.getBoundingClientRect(),css=getComputedStyle(el)
    if(document.activeElement!==el||css.outlineColor!==expected||css.outlineWidth!=='2px'||css.outlineStyle!=='solid')
     errors.push(el.id+' focus '+css.outline)
-   if(before.x!==after.x||before.width!==after.width||before.y!==after.y||before.height!==after.height)
+   if(before.x!==after.x||before.width!==after.width||before.y+start!==after.y+(scroller?.scrollTop||0)||before.height!==after.height)
     errors.push(el.id+' shifted')
   }
   return errors
@@ -33,7 +35,7 @@ async function exercise(browser,locale,[width,height,deviceScaleFactor]){
   await page.evaluate(installChecks)
   await page.evaluate(()=>document.body.className='app')
   for(const name of ['studio.css','house.css'])await page.addStyleTag({path:ui(name)})
-  for(const name of ['i18n.js','studio-labels.js','shots.js','house.js'])await page.addScriptTag({path:ui(name)})
+  for(const name of ['i18n.js','studio-labels.js','skins.js','shots.js','house.js'])await page.addScriptTag({path:ui(name)})
   await page.evaluate(()=>{
    window.$=id=>document.getElementById(id)
    const profile={name:L('呼呼','Huhu'),species:L('猫','Cat'),
@@ -44,9 +46,9 @@ async function exercise(browser,locale,[width,height,deviceScaleFactor]){
    window.family={items:[member]}
    window.active=shots[0]
   })
-  for(const skin of ['A','B','C']){
+  for(const skin of ['A','B','C','D','E']){
    const errors=await page.evaluate(skin=>{
-    document.body.dataset.skin=skin
+    Skins.apply(document.body,Skins.current({theme:skin},false))
     const errors=checkFields(document.querySelector('main'),skin)
     if($('search').offsetHeight!==$('filter').offsetHeight)errors.push('search row')
     if($('quality').offsetHeight!==$('qualityApply').offsetHeight)errors.push('quality row')
@@ -67,9 +69,9 @@ async function exercise(browser,locale,[width,height,deviceScaleFactor]){
     await page.evaluate(()=>$('options').close())
    }
   }
-  for(const skin of ['A','B','C'])for(const kind of ['edit','create','action','quality','behavior','photos']){
+  for(const skin of ['A','B','C','D','E'])for(const kind of ['edit','create','action','quality','behavior','photos']){
    const result=await page.evaluate(({kind,skin})=>{
-    document.body.dataset.skin=skin
+    Skins.apply(document.body,Skins.current({theme:skin},false))
     const open={edit:()=>role(false),create:()=>role(true),action:newAction,
      quality:qualityDialog,behavior:behaviorEditor,photos:photoEditor}
     open[kind]()
@@ -124,17 +126,19 @@ async function exercise(browser,locale,[width,height,deviceScaleFactor]){
    await page.setViewportSize({width:324,height:600})
    await page.setContent('<!doctype html><body><main id="panel"></main></body>')
    await page.addStyleTag({path:ui('desk.css')})
+   await page.addStyleTag({path:ui('skins.css')})
    await page.evaluate(()=>{
     document.documentElement.lang=navigator.language
     Object.defineProperty(window,'localStorage',{value:{getItem:()=>null,removeItem:()=>{}}})
     window.__TAURI__={event:{listen:async()=>{},emit:async()=>{}},core:{invoke:async()=>null}}
    })
-   for(const file of ['i18n.js','planner.js','pixels.js','desk.js'])await page.addScriptTag({path:ui(file)})
-   for(const skin of ['A','B','C'])for(const view of ['focus','tasks','reminders','options']){
+   for(const file of ['i18n.js','planner.js','pixels.js','skins.js','desk.js'])await page.addScriptTag({path:ui(file)})
+   for(const skin of ['A','B','C','D','E'])for(const view of ['focus','tasks','reminders','options']){
     const errors=await page.evaluate(async({skin,view})=>{
      s.theme=skin
      await openPanel(view,false)
      if(view==='reminders')await click('custom')
+     if(view==='options'){$('moreSkins').open=true;$('reminderSettings').open=true}
      const errors=checkFields(panel,skin)
      if(!panel.querySelector('input'))errors.push('missing controls')
      const inputs=[...panel.querySelectorAll('.form input:not([type=checkbox]),#entry,#date')].map(el=>el.getBoundingClientRect())
@@ -153,6 +157,6 @@ async function exercise(browser,locale,[width,height,deviceScaleFactor]){
  const browser=await chromium.launch({channel:'msedge',headless:true})
  try{
   for(const locale of ['zh-CN','en-US'])for(const size of sizes)await exercise(browser,locale,size)
-  console.log('PASS 144 dialog layouts, 24 studio/settings layouts, 24 quick panels and field focus')
+  console.log('PASS 240 dialog layouts, 40 studio/settings layouts, 40 quick panels and field focus')
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})

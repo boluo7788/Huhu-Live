@@ -6,18 +6,125 @@ const panel=$('panel')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let s,page='',draft='',task='',pref=0,rest=0,rounds=1,delay=30,ticker=0,visible=true,selected='',rev=0,busy=false
 const op=name=>invoke('action',{op:name})
-const icon=(n,w=21)=>sprite(n,w,s.theme==='C')
+let huhuActive=true
+const systemDark=matchMedia('(prefers-color-scheme: dark)')
+const activeSkin=()=>Skins.current(s,systemDark.matches)
+let skin,picking=false
+const icon=(n,w=21)=>Skins.spriteFor(skin,n,w)
+function skinPicker(){
+ const all=Skins.list(s)
+ const choices=(name,id)=>'<select id="'+name+'">'+all.map(v=>'<option value="'+v.id+'" '+(id===v.id?'selected':'')+'>'+esc(Skins.label(v))+'</option>').join('')+'</select>'
+ const card=v=>{
+  const name=esc(Skins.label(v)),{paper,ink,pick,accent}=v.colors
+  const active=skin.id===v.id
+  const sample='<i class="sample" data-base="'+v.base+'" aria-hidden="true" style="--paper:'+paper+';--text:'+ink+';--pick:'+pick+';--mark:'+accent+'">'+
+    (v.base==='D'?Skins.sky():'')+'<i>'+Skins.spriteFor(v,v.base==='C'?'kitty':'tomato',12)+'<b></b></i><i><b></b></i></i>'
+  return '<button type="button" class="skin-card" data-a="theme:'+v.id+'" aria-pressed="'+active+'" title="'+name+'">'+sample+'<span>'+name+'</span></button>'
+ }
+ const custom=all.filter(v=>v.version)
+ return '<div class="skin-grid">'+all.map(card).join('')+
+  btn('importSkin','<i aria-hidden="true">＋</i><span>'+L('导入皮肤','Import skin')+'</span>','skin-card import-card')+'</div>'+
+  '<details id="moreSkins"><summary>'+L('外观与皮肤管理','Manage appearance')+(s.followSystem?' · '+L('自动','Auto'):'')+'</summary>'+
+  '<label class="form">'+L('跟随系统外观','Follow system')+'<input id="follow" type="checkbox" '+(s.followSystem?'checked':'')+'></label>'+
+  (s.followSystem?'<label class="form">'+L('浅色模式','Light mode')+choices('lightTheme',s.lightTheme)+'</label><label class="form">'+L('深色模式','Dark mode')+choices('darkTheme',s.darkTheme)+'</label>':'')+
+  '<p class="hint">'+L('点选上方皮肤即改为手动模式。导入本地 JSON 配色，最多 12 款。','Choose a card for manual mode. Import up to 12 local JSON palettes.')+'</p>'+
+  (custom.length?'<label class="form">'+L('移除自定义','Remove custom')+'<select id="userSkin">'+custom.map(v=>'<option value="'+v.id+'">'+esc(Skins.label(v))+'</option>').join('')+'</select></label>'+btn('deleteSkin',L('移除所选皮肤','Remove selected skin'),'big'):'')+
+  '</details><div id="skinStatus" role="status"></div><hr>'
+}
+function refreshSkin(){
+ skin=activeSkin()
+ Skins.apply(document.body,skin)
+ if(!page)return
+ if(page!=='options'){
+  if(['focus','tasks','reminders'].includes(page)){
+   panel.querySelector('header').outerHTML=title()
+   return position()
+  }
+  return render()
+ }
+ // Do not rebuild the reminder fields or lose edits while switching styles.
+ const area=panel.querySelector('section'),top=area.scrollTop
+ const more=$('moreSkins').open
+ const target=document.activeElement
+ const action=target?.dataset.a,id=target?.id
+ panel.querySelector('header').outerHTML=title()
+ $('skinPicker').innerHTML=skinPicker()
+ $('moreSkins').open=more
+ const next=id?$(id):action?panel.querySelector('[data-a="'+action+'"]'):null
+ if(next&&next!==target)next.focus({preventScroll:true})
+ area.scrollTop=top
+ return position()
+}
+async function chooseSkin(a,id){
+ const all=Skins.list(s)
+ const has=key=>all.some(v=>v.id===key)
+ if(a==='theme'&&has(id)){s.theme=id;s.followSystem=false}
+ else if(a==='follow'){
+  s.theme=skin.id
+  s.followSystem=$('follow').checked
+  if(!has(s.lightTheme))s.lightTheme='E'
+  if(!has(s.darkTheme))s.darkTheme='C'
+ }else if((a==='lightTheme'||a==='darkTheme')&&has(id))s[a]=id
+ else if(a==='deleteSkin'){
+  const remove=$('userSkin').value
+  if(!all.some(v=>v.version&&v.id===remove))return
+  s.skins=all.filter(v=>v.version&&v.id!==remove)
+  if(s.theme===remove)s.theme='E'
+  if(s.lightTheme===remove)s.lightTheme='E'
+  if(s.darkTheme===remove)s.darkTheme='C'
+ }else return
+ try{await save()}finally{await refreshSkin()}
+}
+async function addSkin(file){
+ if(busy||!file||page!=='options')return
+ busy=true
+ try{
+  if(file.size>16384)throw Error(L('请选择 16 KB 以内的 JSON 文件。','Choose a JSON file up to 16 KB.'))
+  let value
+  try{value=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}
+  catch{throw Error(L('无法读取 JSON 文件。','Cannot read JSON file.'))}
+  const item=Skins.parse(value),custom=Skins.list(s).filter(v=>v.version)
+  if(custom.some(v=>v.id===item.id))throw Error(L('该皮肤已存在，请先移除或更改编号。','ID already in use. Remove it or use a different ID.'))
+  if(custom.length>=12)throw Error(L('已达 12 款上限，请先移除一款。','Remove a skin first. The limit is 12.'))
+  s.skins=[...custom,item];s.theme=item.id;s.followSystem=false
+  await save()
+  await refreshSkin()
+  if(page==='options')panel.querySelector('[data-a="theme:'+item.id+'"]')?.scrollIntoView({block:'nearest'})
+ }catch(e){
+  const el=$('skinStatus')
+  if(el){el.textContent=e.message||String(e);await position();el.scrollIntoView({block:'nearest'})}
+ }finally{busy=false;if(P.next(s)&&P.next(s)<=Date.now())check()}
+}
+function importSkin(){
+ const input=document.createElement('input')
+ input.type='file';input.accept='.json,application/json'
+ picking=true
+ const finish=()=>{picking=false;window.removeEventListener('focus',restore)}
+ const restore=()=>setTimeout(finish,250)
+ input.onchange=()=>{finish();addSkin(input.files[0])}
+ input.oncancel=finish
+ window.addEventListener('focus',restore)
+ try{input.click()}catch(e){finish();throw e}
+}
+systemDark.addEventListener('change',()=>{
+ if(s?.followSystem){refreshSkin();announce()}
+})
+panel.addEventListener('change',e=>{
+ if(['follow','lightTheme','darkTheme'].includes(e.target.id))click(e.target.id+':'+e.target.value)
+})
+panel.addEventListener('toggle',e=>{if(['moreSkins','reminderSettings'].includes(e.target.id))position()},true)
 const btn=(a,t,c='',label='')=>'<button type="button" data-a="'+a+'" class="'+c+'" '+(label?'aria-label="'+label+'" title="'+label+'"':'')+'>'+t+'</button>'
 const big=(a,t)=>btn(a,t,'primary big')
 const field=(caption,id,val,min,max)=>'<label class="form">'+caption+'<input id="'+id+'" type="number" value="'+val+'" min="'+min+'" max="'+max+'" required></label>'
 const pair=(a,b)=>'<div class="pair">'+a+b+'</div>'
 const quick=(items,n,prefix,unit=L(' 分'," min"))=>'<div class="quick">'+items.map(v=>btn(prefix+v,v+unit,v===n?'on':'')).join('')+'</div>'
-const row=(a,n,t,count)=>btn(a,icon(n,s.theme==='B'?18:22)+'<span>'+t+'</span>'+(count!==undefined?'<small>'+count+'</small>':'<em>›</em>'),'row')
+const row=(a,n,t,count)=>btn(a,icon(n,skin.base==='E'?16:skin.base==='D'?19:skin.base==='B'?18:22)+'<span>'+t+'</span>'+(count!==undefined?'<small>'+count+'</small>':'<em>›</em>'),'row')
 const line=(v,k)=>'<div class="line"><span>'+v+'</span><b>'+k+'</b></div>'
 const meter=(now,total)=>'<div class="meter"><i style="--val:'+Math.min(100,100*now/Math.max(1,total))+'%"></i>'+now+' / '+total+'</div>'
 const titleFor=()=>({menu:L('随身菜单',"Quick menu"),focus:s.timer?L('专注控制',"Focus controls"):L('专注时长',"Focus time"),tasks:L('今日待办',"Today’s tasks"),reminders:L('提醒我',"Reminders"),options:L('主题与提醒',"Themes & alerts"),moves:L('互动动作',"Actions"),stats:L('专注统计',"Focus stats"),alert:L('桌宠提醒',"Pet reminder")}[page]||L('呼呼',"Huhu"))
 function title(){
- const c=s.theme==='C',n=P.stats(s).count
+ if(page==='menu'&&skin.base==='D')return '<header>'+Skins.sky()+'</header>'
+ const c=skin.base==='C',n=P.stats(s).count
  const prefix=c?sprite('kitty',26,false).replace('class="sprite"','class="cat"'):''
  const hearts=c?L('<div class="hud" title="今日完成 ',"<div class=\"hud\" title=\"Today ")+n+L(' 次专注">'," sessions\">")+[1,2,3].map(i=>sprite('heart',15,true,i<=n?{r:'#fff',s:'#fff',w:'#fff'}:{})).join('')+'</div>':''
  return '<header>'+(page==='menu'||page==='alert'?prefix:btn('menu','‹','',L('返回菜单',"Back to menu"))+prefix)+'<b>'+(c&&page==='menu'?'HUHU':titleFor())+'</b>'+hearts+btn('close','×','',L('收起',"Close"))+'</header>'
@@ -25,7 +132,10 @@ function title(){
 function content(){
  const t=s.timer, a=s.alerts[0]
  if(page==='menu'){
-  return (a?row('alert','bell',L('待确认提醒',"Pending alerts"),s.alerts.length)+'<hr>':'')+row('focus','tomato',t?(t.paused?L('继续计时',"Resume"):t.phase==='break'?L('休息中',"On break"):L('专注控制',"Focus controls")):L('开始专注',"Focus"))+row('reminders','bell',L('提醒我',"Reminders"),s.reminders.length||undefined)+row('tasks','list',L('今日待办',"Today’s tasks"),s.tasks.filter(v=>!v.completed).length)+'<hr>'+row('moves','paw',L('互动动作',"Actions"))+row('options','gear',L('设置',"Settings"))+row('house','cat',L('宠物之家',"Pet Home"))
+  const compact=skin.base==='D'||skin.base==='E'
+  const direct=compact&&t?.phase==='focus'
+  const focus=direct?(t.paused?L('继续专注','Resume focus'):L('暂停专注','Pause focus')):t?(t.paused?L('继续计时','Resume'):t.phase==='break'?L('休息中','On break'):L('专注控制','Focus controls')):L('开始专注','Focus')
+  return (a?row('alert','bell',L('待确认提醒',"Pending alerts"),s.alerts.length)+'<hr>':'')+row(direct?'pause':'focus','tomato',focus)+row('reminders','bell',L('提醒我',"Reminders"),s.reminders.length||undefined)+row('tasks','list',L('今日待办',"Today’s tasks"),s.tasks.filter(v=>!v.completed).length)+'<hr>'+row('moves','paw',compact?(huhuActive?L('和呼呼互动','Play with Huhu'):L('互动动作','Actions')):L('互动动作','Actions'))+row('options','gear',L('设置',"Settings"))+(compact?'':row('house','cat',L('宠物之家','Pet Home')))
  }
  if(page==='focus'){
   const name=s.tasks.find(v=>v.id===(t?t.task:task))?.title
@@ -48,8 +158,8 @@ function content(){
  }
  if(page==='options'){
   const h=s.health
-  return '<div class="quick">'+['A','B','C'].map((id,i)=>btn('theme:'+id,[L('经典 A',"Classic A"),L('极简 B',"Minimal B"),L('游戏 C',"Arcade C")][i],s.theme===id?'on':'')).join('')+L('</div><p class="mute">定时提醒，以分钟为单位，0 关闭。</p>',"</div><p class=\"mute\">Intervals in minutes. Set 0 to turn off.</p>")+field(L('喝水',"Water"),'water',h.water,0,720)+field(L('起身活动',"Move"),'move',h.move,0,720)+field(L('放松眼睛',"Rest eyes"),'eyes',h.eyes,0,720)+
-   L('<label class="form">开始提醒<input type="time" id="from" required value="',"<label class=\"form\">Start<input type=\"time\" id=\"from\" required value=\"")+esc(h.start)+L('"></label><label class="form">结束提醒<input type="time" id="to" required value="',"\"></label><label class=\"form\">End<input type=\"time\" id=\"to\" required value=\"")+esc(h.end)+L('"></label><label class="form">仅周一至周五<input type="checkbox" id="week" ',"\"></label><label class=\"form\">Weekdays only<input type=\"checkbox\" id=\"week\" ")+(h.weekday?'checked':'')+'></label>'+big('save',L('保存提醒设置',"Save reminders"))+'<hr>'+pair(btn('stats',L('统计与导出',"Stats & export")),btn('advanced',L('桌宠设置',"Pet settings")))
+  return '<div id="skinPicker">'+skinPicker()+'</div><details id="reminderSettings"><summary>'+L('定时提醒','Recurring alerts')+'</summary>'+L('<p class="mute">定时提醒，以分钟为单位，0 关闭。</p>',"<p class=\"mute\">Intervals in minutes. Set 0 to turn off.</p>")+field(L('喝水',"Water"),'water',h.water,0,720)+field(L('起身活动',"Move"),'move',h.move,0,720)+field(L('放松眼睛',"Rest eyes"),'eyes',h.eyes,0,720)+
+   L('<label class="form">开始提醒<input type="time" id="from" required value="',"<label class=\"form\">Start<input type=\"time\" id=\"from\" required value=\"")+esc(h.start)+L('"></label><label class="form">结束提醒<input type="time" id="to" required value="',"\"></label><label class=\"form\">End<input type=\"time\" id=\"to\" required value=\"")+esc(h.end)+L('"></label><label class="form">仅周一至周五<input type="checkbox" id="week" ',"\"></label><label class=\"form\">Weekdays only<input type=\"checkbox\" id=\"week\" ")+(h.weekday?'checked':'')+'></label>'+big('save',L('保存提醒设置',"Save reminders"))+'</details><hr>'+pair(btn('stats',L('统计与导出',"Stats & export")),btn('advanced',L('桌宠设置',"Pet settings")))+btn('house',L('宠物之家','Pet Home'),'big')
  }
  if(page==='moves')return '<div id="moves"></div>'
  if(page==='stats'){
@@ -66,7 +176,10 @@ function content(){
 function position(focus=false){
  return invoke('position_panel',{width:page?panel.offsetWidth+14:0,height:page?panel.offsetHeight+14:0,focus})
 }
-function status(text){if($('err')){$('err').textContent=String(text);position()}}
+function status(text){
+ const msg=$('err')
+ if(msg){msg.textContent=String(text);position();msg.scrollIntoView({block:'nearest'})}
+}
 function updateReadout(){
  clearTimeout(ticker)
  const t=s.timer
@@ -80,7 +193,8 @@ async function render(focus=false){
  clearTimeout(ticker)
  if(!page){panel.replaceChildren();return position()}
  if(page==='alert'&&!s.alerts.length)return closePanel()
- document.body.className=s.theme
+ skin=activeSkin()
+ Skins.apply(document.body,skin)
  panel.className=page
  panel.innerHTML=title()+'<section>'+content()+'<div id="err" role="status"></div></section>'
  if(page==='moves'){
@@ -102,7 +216,8 @@ function openPanel(where,focus=true){
  return render(focus)
 }
 function announce(){
- emit('agenda-update',{timer:s.timer,theme:s.theme})
+ const v=activeSkin()
+ emit('agenda-update',{timer:s.timer,theme:v.id,skins:v.version?[v]:[]})
 }
 let persisted
 async function save(){
@@ -166,12 +281,8 @@ async function act(key){
   task=id;page='focus';pref=s.minutes;rest=s.rest;rounds=s.rounds
   return render()
  }
- if(a==='theme'){
-  s.theme=id;await save();document.body.className=id
-  panel.querySelector('header').outerHTML=title()
-  for(const el of panel.querySelectorAll('[data-a^="theme:"]'))el.classList.toggle('on',el.dataset.a==='theme:'+id)
-  return position()
- }
+ if(['theme','follow','lightTheme','darkTheme','deleteSkin'].includes(a))return chooseSkin(a,id)
+ if(a==='importSkin')return importSkin()
  if(a==='save'){
   const h={water:readNum('water'),move:readNum('move'),eyes:readNum('eyes'),start:$('from').value,end:$('to').value,weekday:$('week').checked}
   if(!h.start||!h.end)throw Error(L('请填写提醒时间范围',"Set the reminder hours."))
@@ -193,7 +304,7 @@ async function act(key){
  }else if(a==='later'||a==='ack')P.dismiss(s,s.alerts[0].id,a==='later')
  else return
  await save()
- if(['start','stop','skip'].includes(a)||(a==='pause'&&!s.timer?.paused))return closePanel()
+ if((a==='pause'&&page==='menu')||['start','stop','skip'].includes(a)||(a==='pause'&&!s.timer?.paused))return closePanel()
  await render()
  if(a==='add')$('entry')?.focus()
  if(a==='save')status(L('提醒设置已保存',"Reminders saved"))
@@ -210,7 +321,7 @@ document.onkeydown=e=>{
  if(e.key==='Escape')closePanel()
  if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT')click(page==='focus'?'start':page==='options'?'save':'add')
 }
-window.addEventListener('blur',()=>{if(page&&page!=='alert')closePanel()})
+window.addEventListener('blur',()=>{if(!picking&&page&&page!=='alert')closePanel()})
 async function startPanel(){
  const old=Number(localStorage.getItem('focusEnd'))
  s=P.init(await invoke('agenda'),old)
@@ -218,10 +329,12 @@ async function startPanel(){
  await Promise.all([
  listen('open-desk',e=>openPanel(e.payload)),
  listen('agenda-request',announce),
+ listen('pet-update',e=>{huhuActive=e.payload==='huhu';if(page==='menu')render()}),
  listen('alarm',check),
  listen('dismiss',()=>{page='';clearTimeout(ticker)}),
  listen('pet-visible',e=>{visible=e.payload;if(!visible)closePanel();else if(!page&&s.alerts.length)openPanel('alert',false)})
  ])
+ invoke('household').then(info=>{if(info)huhuActive=info.active==='huhu'}).catch(()=>{})
  if(old)await save()
  announce()
  await check()
