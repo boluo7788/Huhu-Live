@@ -2,7 +2,7 @@ name: Publish Huhu-Live demo
 on:
   push:
     branches: [main]
-    paths: ['ui/desk.*', 'ui/planner.js', 'ui/pixels.js', 'build/web.py', 'site/**', '.github/workflows/pages.yml']
+    paths: ['ui/desk.*', 'ui/skins.*', 'ui/planner.js', 'ui/pixels.js', 'build/web.py', 'site/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

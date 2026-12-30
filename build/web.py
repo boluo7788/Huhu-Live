@@ -12,7 +12,7 @@ def stage(dest):
     shutil.copytree(root/'site',dest)
     ui=dest/'desktop'
     ui.mkdir()
-    for name in ('desk.js','desk.css','pixels.js','planner.js'):
+    for name in ('desk.js','desk.css','skins.css','skins.js','pixels.js','planner.js'):
         shutil.copyfile(root/'ui'/name,ui/name)
 
 if __name__=='__main__':

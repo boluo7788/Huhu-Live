@@ -3,7 +3,7 @@
  const get = id => document.getElementById(id)
  const frame=get('desk'),clock=get('petTime'),note=get('demoStatus')
  const send=payload=>frame.contentWindow.postMessage({from:'huhu-demo',...payload},location.protocol==='file:'?'*':location.origin)
- const skins={A:L('黑白线条、条纹标题，像一台老电脑。',"Monochrome lines and a striped title bar, straight from an early desktop."),B:L('细边框、圆角和暖白底，安安静静地待在一旁。',"Fine lines, rounded corners and warm white."),C:L('黑底像素猫，完成专注就能攒爱心。',"A pixel cat on black. Earn hearts with each focus session.")}
+ const skins={A:L('黑白线条、条纹标题，像一台老电脑。',"Monochrome lines and a striped title bar, straight from an early desktop."),B:L('细边框、圆角和暖白底，安安静静地待在一旁。',"Fine lines, rounded corners and warm white."),C:L('黑底像素猫，完成专注就能攒爱心。',"A pixel cat on black. Earn hearts with each focus session."),D:L('一小片蓝天，配上像素风的暖黄按钮。',"Blue skies and sunny pixel highlights."),E:L('暖白底色，配一点薄荷绿。',"A hint of mint on warm white.")}
  const initial=note.textContent
  let timer=null, alert='', timeout, pending={}
  function updateClock(){

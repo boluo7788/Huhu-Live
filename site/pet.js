@@ -127,7 +127,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
 const remote=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]:'';
 if(remote){
  const repo='https://github.com/'+remote;
- $('#repo').href=repo;$('#get').href=repo+'/releases/tag/v0.1.1';$('#terms').href=repo+'/blob/main/ASSETS-LICENSE.md'
+ $('#repo').href=repo;$('#get').href=repo+'/releases/tag/v0.2.0';$('#terms').href=repo+'/blob/main/ASSETS-LICENSE.md'
 }else{
  $('#get').onclick=()=>{$('#guide').open=true};
  $('#repo').title=L('本地查看项目 README',"Read the local README")

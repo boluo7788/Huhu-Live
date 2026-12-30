@@ -6,7 +6,7 @@
 
 ## 第一次见面
 
-1. 从[项目发布页](https://github.com/boluo7788/Huhu-Live/releases)获取同一版本的 `.dmg` 和 `.dmg.sha256`。如果只看到 Windows ZIP，请等待 Mac 体验版，勿改扩展名。
+1. 从[项目发布页](https://github.com/boluo7788/Huhu-Live/releases)获取同一版本的 `.dmg` 和 `.dmg.sha256`。
 2. 在「终端」中核对文件。默认下载目录下应显示 `OK`，校验失败请停止安装。
 
 ```bash

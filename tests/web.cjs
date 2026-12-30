@@ -46,7 +46,10 @@ const {chromium}=require('playwright-core')
  await p.click('#petTime')
  await d('[data-a=pause]').click()
  await p.waitForFunction(()=>document.querySelector('#petTime').textContent.includes(L('已暂停','Paused')))
- await skin('C');await d('body.C').waitFor()
+ for(const id of ['D','E','C']){
+   await skin(id);await d('body.'+id).waitFor()
+   await p.locator('#petTime[data-skin='+id+']').waitFor()
+ }
  await d('[data-a=pause]').click()
  await p.waitForFunction(()=>document.querySelector('#petTime').textContent.includes(L('专注','Focus')))
  await d('[data-a=stop]').click()

@@ -11,7 +11,8 @@
 <p align="center">A little cat for your desktop. You focus. Huhu occasionally steps on the keyboard.</p>
 
 <p align="center">
-  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>Download for Windows x64</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-Windows-x64.zip"><strong>Download for Windows x64</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-macOS-Universal.dmg"><strong>Download for macOS</strong></a> &nbsp;·&nbsp;
   <a href="https://boluo7788.github.io/Huhu-Live/?lang=en"><strong>Play with Huhu</strong></a> &nbsp;·&nbsp;
   <a href="docs/user-guide.en.md">User guide</a> &nbsp;·&nbsp;
   <a href="docs/development.en.md">Build from source</a>
@@ -25,13 +26,13 @@ On a Mac? See the [macOS preview guide](docs/macos.en.md).
 
 ### Windows
 
-1. [Download the Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip) and extract it to a new folder you can write to.
+1. [Download the Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-Windows-x64.zip) and extract it to a new folder you can write to.
 2. Double-click **`Huhu-Live.exe`**. All 31 animations are included. No account required.
 3. Right-click Huhu for the quick menu. Open **Pet Home** to switch languages or choose another pet.
 
-The [v0.1.1 preview](https://github.com/boluo7788/Huhu-Live/blob/main/docs/releases/v0.1.1.en.md) requires Windows x64, WebView2 and .NET Framework 4.8. It’s unsigned. Check the [SHA-256 digest](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/SHA256SUMS.txt) before running it. To upgrade, quit from the tray and back up the entire app folder first.
+The [v0.2.0 preview](https://github.com/boluo7788/Huhu-Live/blob/main/docs/releases/v0.2.0.en.md) requires Windows x64, WebView2 and .NET Framework 4.8. It’s unsigned. Check the [SHA-256 digest](https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/SHA256SUMS.txt) before running it. To upgrade, quit from the tray and back up the entire app folder first.
 
-## A focus buddy with three looks
+## A focus buddy with five looks
 
 Pick a task and press ▶ to start a focus session. The countdown floats above Huhu. Click it to pause or resume, or set your own focus time, breaks and rounds. A completed session earns you a heart in Arcade mode.
 
@@ -39,7 +40,9 @@ Pick a task and press ▶ to start a focus session. The countdown floats above H
 
 [Try the timer](https://boluo7788.github.io/Huhu-Live/?lang=en#tools) · [Add a task](https://boluo7788.github.io/Huhu-Live/?lang=en#tasks) · [Set a reminder](https://boluo7788.github.io/Huhu-Live/?lang=en#reminders)
 
-Choose a theme in **Settings**. Huhu can remind you to stretch, drink water or rest your eyes. **Focus stats** shows the past seven days and exports today’s log as Markdown.
+Pick one of five themes in **Settings**. Try the clouds and blue skies of **16-bit Sky** or the warm white and soft greens of **Soft Pixel**. You can also set separate themes for light and dark mode.
+
+Huhu can remind you to stretch, drink water or rest your eyes. **Focus stats** shows the past seven days and exports today’s log as Markdown.
 
 ## Give your own pet a spot
 

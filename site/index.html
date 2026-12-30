@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="cat.svg" type="image/svg+xml">
 <title>呼呼的草地 · Huhu-Live</title>
-<meta name="description" content="点一点，把呼呼提起来，或者让它替你敲两行代码。免费开源的 Windows 桌面宠物。">
+<meta name="description" content="点一点，把呼呼提起来，或者让它替你敲两行代码。免费开源的 Windows 和 macOS 桌面宠物。">
 <link rel="stylesheet" href="style.css">
 <script defer src="language.js"></script>
 <script src="pet.js" defer></script>
@@ -26,7 +26,7 @@
 <h1>你好，<br>我是<span>呼呼</span><svg viewBox="0 0 17 16" aria-hidden="true"><path fill="#202441" d="M2 1h5v2h3V1h5v2h2v6h-2v2h-2v2h-2v2H9v1H8v-1H6v-2H4v-2H2V9H0V3h2z"/><path fill="#fd796f" d="M2 3h5v2h3V3h5v6h-2v2h-2v1H9v2H8v-2H6v-1H4V9H2z"/><path fill="#fff4d9" d="M3 4h3v2H3z"/></svg></h1>
 <p>住在你桌面上的银白小猫。<br>陪你计时、记待办，偶尔踩到键盘。</p>
 <a id="get" class="download" href="#guide"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3l8-1v7H1zm10-1 8-1v8h-8zM1 11h8v7l-8-1zm10 0h8v8l-8-1z"/></svg>把呼呼带回桌面 <span aria-hidden="true">↓</span></a>
-<small>Windows x64 &nbsp; · &nbsp; 免费体验 &nbsp; · &nbsp; 31 个动作</small>
+<small>Windows x64 / macOS &nbsp; · &nbsp; 免费体验 &nbsp; · &nbsp; 31 个动作</small>
 </div>
 <div id="field">
 <div id="talk" role="status">试试把我拎起来！</div>
@@ -70,6 +70,8 @@
         <button data-theme="A" aria-pressed="true">经典 A</button>
         <button data-theme="B" aria-pressed="false">极简 B</button>
         <button data-theme="C" aria-pressed="false">游戏 C</button>
+        <button data-theme="D" aria-pressed="false">日系 16-bit</button>
+        <button data-theme="E" aria-pressed="false">极简像素</button>
       </div>
       <p id="skinNote">黑白线条、条纹标题，像一台老电脑。</p>
       <div class="screen">
@@ -102,7 +104,7 @@
  </div>
 </section>
 </main>
-<footer><details id="guide"><summary>怎么让呼呼住进桌面？</summary><p>在 GitHub 的 Releases 里找到 Windows x64 便携版 ZIP，完整解压到可写的新文件夹，双击 <code>Huhu-Live.exe</code>。需要 WebView2 和 .NET Framework 4.8。当前为公开体验版，程序尚未签名。请从 <a href="https://github.com/boluo7788/Huhu-Live/releases/tag/v0.1.1">官方发布页</a> 下载，核对 SHA-256 校验值。</p><p>右键呼呼可打开宠物之家。用透明 PNG 或 WebP 创建自己的宠物，想让它动起来，需要另外制作动作视频。使用桌宠无需注册，数据保存在本机。</p></details>
+<footer><details id="guide"><summary>怎么让呼呼住进桌面？</summary><p>Mac 用户请下载通用版 DMG。Windows 用户请在 GitHub 的 Releases 里找到 Windows x64 便携版 ZIP，完整解压到可写的新文件夹，双击 <code>Huhu-Live.exe</code>。需要 WebView2 和 .NET Framework 4.8。当前为公开体验版，程序尚未签名。请从 <a href="https://github.com/boluo7788/Huhu-Live/releases/tag/v0.2.0">官方发布页</a> 下载，核对 SHA-256 校验值。</p><p>右键呼呼可打开宠物之家。用透明 PNG 或 WebP 创建自己的宠物，想让它动起来，需要另外制作动作视频。使用桌宠无需注册，数据保存在本机。</p></details>
 <span>程序 Apache-2.0 &nbsp;·&nbsp; <a id="terms" href="../ASSETS-LICENSE.md">呼呼素材仅供个人非商业使用</a></span></footer>
 </body>
 </html>

@@ -11,7 +11,8 @@
 <p align="center">住在桌面上的小猫。你负责专注，它负责偶尔踩到键盘。</p>
 
 <p align="center">
-  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip"><strong>下载 Windows x64 便携版</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-Windows-x64.zip"><strong>下载 Windows x64 便携版</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-macOS-Universal.dmg"><strong>下载 macOS 通用版</strong></a> &nbsp;·&nbsp;
   <a href="https://boluo7788.github.io/Huhu-Live/?lang=zh"><strong>在线摸摸呼呼</strong></a> &nbsp;·&nbsp;
   <a href="docs/user-guide.md">使用指南</a> &nbsp;·&nbsp;
   <a href="docs/development.md">开发指南</a>
@@ -25,11 +26,11 @@
 
 ### Windows
 
-1. [下载 Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/Huhu-Live-0.1.1-Windows-x64.zip)，完整解压到一个新的可写文件夹。
+1. [下载 Windows ZIP](https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/Huhu-Live-0.2.0-Windows-x64.zip)，完整解压到一个新的可写文件夹。
 2. 双击 **`Huhu-Live.exe`**。31 个动作都在里面，不用注册。
 3. 右键呼呼打开随身菜单。进入「宠物之家」，可以切换语言，也可以换只宠物来陪你。
 
-[v0.1.1 体验版](https://github.com/boluo7788/Huhu-Live/releases/tag/v0.1.1) 需要 Windows x64、WebView2 和 .NET Framework 4.8。程序尚未签名，运行前请核对 [SHA-256 校验值](https://github.com/boluo7788/Huhu-Live/releases/download/v0.1.1/SHA256SUMS.txt)。升级前从托盘退出并备份整个程序目录。
+[v0.2.0 体验版](https://github.com/boluo7788/Huhu-Live/releases/tag/v0.2.0) 需要 Windows x64、WebView2 和 .NET Framework 4.8。程序尚未签名，运行前请核对 [SHA-256 校验值](https://github.com/boluo7788/Huhu-Live/releases/download/v0.2.0/SHA256SUMS.txt)。升级前从托盘退出并备份整个程序目录。
 
 ## 陪你专注，顺便攒颗爱心
 
@@ -39,7 +40,9 @@
 
 [试试番茄钟](https://boluo7788.github.io/Huhu-Live/?lang=zh#tools)　·　[写一条待办](https://boluo7788.github.io/Huhu-Live/?lang=zh#tasks)　·　[设个提醒](https://boluo7788.github.io/Huhu-Live/?lang=zh#reminders)
 
-右键打开「设置」就能换皮肤。喜欢像素猫的话，选游戏 C，完成专注还能攒爱心。呼呼也会提醒你喝水、起身和看看远处。「专注统计」可以查看近七天的记录，今天的日志还可以导出成 Markdown。
+右键打开「设置」就能在五款皮肤间切换。新增的「日系 16-bit」有蓝天和云朵，「极简像素」用淡绿搭配暖白。还可以让呼呼跟随系统明暗自动换肤。
+
+喜欢像素猫的话，选游戏 C，完成专注还能攒爱心。呼呼也会提醒你喝水、起身和看看远处。「专注统计」可以查看近七天的记录，今天的日志还可以导出成 Markdown。
 
 ## 今天谁来陪你？
 

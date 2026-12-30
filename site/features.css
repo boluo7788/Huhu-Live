@@ -19,6 +19,9 @@ h2 span{color:var(--accent)}
 .choices button:hover{border-color:var(--ink)}
 .choices button[aria-pressed=true]{border-color:var(--ink);background:#ffe28e;box-shadow:3px 3px var(--ink)}
 .preview{background-color:#e6e4ff;background-image:radial-gradient(#c1bde5 1px,transparent 1px);background-size:14px 14px;padding:28px 18px 18px;display:flex;flex-direction:column;text-align:center;border:3px solid;border-radius:9px;box-shadow:5px 5px var(--ink)}
+.swatches{flex-wrap:wrap}
+#petTime[data-skin=D]{background:#faf8e6;color:#20385b;border-color:#20385b;box-shadow:0 3px #20385b}
+#petTime[data-skin=E]{background:#fbfbf7;color:#213d38;border-radius:24px;border:1px solid #213d3820;box-shadow:0 3px 7px #152e4026}
 .swatches,.tourButtons{display:flex;justify-content:center;gap:12px}
 .swatches button,.tourButtons button{border-radius:5px;padding:0 18px;box-shadow:2px 3px var(--ink)}
 .swatches button[aria-pressed=true],.tourButtons button[aria-pressed=true]{background:var(--accent);color:white}

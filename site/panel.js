@@ -68,7 +68,7 @@ document.title=L('呼呼的随身面板 · 网页试玩','Huhu quick panel · De
       document.head.append(node)
     })
   }
-  await Promise.all(['desk.css','planner.js','pixels.js'].map(load))
+  await Promise.all(['desk.css','skins.css','planner.js','pixels.js','skins.js'].map(load))
   const overrides=document.createElement('style')
   overrides.textContent=`
     body,body.C{padding:7px 8px;background:transparent}
@@ -90,7 +90,7 @@ document.title=L('呼呼的随身面板 · 网页试玩','Huhu quick panel · De
     if(event.source!==parent || (location.protocol!=='file:' && event.origin!==location.origin))return
     const msg=event.data
     if(!msg || msg.from!=='huhu-demo')return
-    if(['A','B','C'].includes(msg.skin))await click('theme:'+msg.skin)
+    if(['A','B','C','D','E'].includes(msg.skin))await click('theme:'+msg.skin)
     if(allowed.includes(msg.view) && msg.view!==page)await openPanel(msg.view,false)
     if(msg.alert && s.alerts.length)await openPanel('alert',false)
     changed()

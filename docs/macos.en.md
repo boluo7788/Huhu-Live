@@ -6,7 +6,7 @@ The Universal build targets macOS 13 and later on Apple silicon and Intel. Deskt
 
 ## Install
 
-1. Download the matching `.dmg` and `.dmg.sha256` from [Releases](https://github.com/boluo7788/Huhu-Live/releases). If only the Windows ZIP is listed, wait for the Mac preview.
+1. Download the matching `.dmg` and `.dmg.sha256` from [Releases](https://github.com/boluo7788/Huhu-Live/releases).
 2. Check the download in Terminal. Stop if verification fails.
 
 ```bash
